@@ -36,6 +36,7 @@ const SPA_ROUTES = [
   "bao-gia",
   "thuoc-lo-ban",
   "tin-tuc",
+  "hoi-dap",
   "lien-he",
   "tu-khoa",
 ];

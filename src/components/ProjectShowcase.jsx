@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SmartImg from "./SmartImg.jsx";
+import { SITE_PHOTOS } from "../lib/sitePhotos.js";
 
 const FILTERS = [
   { id: "all", label: "Tất cả" },
@@ -8,18 +9,7 @@ const FILTERS = [
   { id: "dansu", label: "Công trình dân dụng" },
 ];
 
-const WORKS = [
-  { cat: "dansu", title: "Xây tường bao công trình", place: "TP.HCM", src: "/cong-trinh/tn-09.jpg" },
-  { cat: "caitao", title: "Cải tạo – xây mới tường gạch", place: "TP.HCM", src: "/cong-trinh/tn-08.jpg" },
-  { cat: "caitao", title: "Tô trát hoàn thiện tường", place: "TP.HCM", src: "/cong-trinh/tn-01.jpg" },
-  { cat: "dansu", title: "Thi công phần thô", place: "TP.HCM", src: "/cong-trinh/tn-03.jpg" },
-  { cat: "caitao", title: "Sửa chữa nhà ở", place: "TP.HCM", src: "/cong-trinh/tn-04.jpg" },
-  { cat: "dansu", title: "Xây dựng nhà dân dụng", place: "TP.HCM", src: "/cong-trinh/tn-05.jpg" },
-  { cat: "caitao", title: "Cải tạo lối đi – hành lang", place: "TP.HCM", src: "/cong-trinh/tn-06.jpg" },
-  { cat: "caitao", title: "Tô trát tường hoàn thiện", place: "TP.HCM", src: "/cong-trinh/tn-02.jpg" },
-  { cat: "dansu", title: "Xây tường gạch công trình", place: "TP.HCM", src: "/cong-trinh/tn-07.jpg" },
-  { cat: "dansu", title: "Đội ngũ thi công Trung Nguyễn", place: "TP.HCM", src: "/cong-trinh/tn-10.jpg" },
-];
+const WORKS = SITE_PHOTOS.map((item) => ({ ...item, place: "TP.HCM" }));
 
 function perViewFor(width) {
   if (width <= 720) return 2;

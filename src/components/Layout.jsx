@@ -1,5 +1,6 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import FloatDock from "./FloatDock.jsx";
+import ChatWidget from "./ChatWidget.jsx";
 import { findPost, kindOf, useCms } from "../lib/cms.js";
 import { applySeo, pageSeoFromCms } from "../lib/seo.js";
 import { useScrollReveal } from "../lib/useScrollReveal.js";
@@ -10,10 +11,11 @@ const links = [
   { to: "/", label: "Trang chủ" },
   { to: "/gioi-thieu", label: "Giới thiệu" },
   { to: "/dich-vu", label: "Dịch vụ", menu: true },
-  { to: "/mau-nha", label: "Mẫu nhà" },
+  { to: "/mau-nha", label: "Công trình" },
   { to: "/bao-gia", label: "Báo giá" },
   { to: "/tin-tuc", label: "Tin tức" },
   { to: "/thuoc-lo-ban", label: "Thước lỗ ban" },
+  { to: "/hoi-dap", label: "Hỏi đáp" },
   { to: "/lien-he", label: "Liên hệ" },
 ];
 
@@ -244,6 +246,7 @@ export default function Layout() {
         />
       </footer>
       <FloatDock />
+      <ChatWidget />
     </>
   );
 }

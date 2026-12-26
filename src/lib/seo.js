@@ -1,4 +1,5 @@
 import { findKeyword, keywordNewsPath } from "../data/keywords.js";
+import { SITE_FAQS } from "./faq.js";
 
 export const SITE_URL = "https://xaydungtrungnguyen.com";
 export const DEFAULT_OG = `${SITE_URL}/villas/villa-mansard-rong.jpg`;
@@ -22,9 +23,9 @@ export const PAGE_SEO = {
       "Thiết kế kiến trúc — nội thất, xây nhà trọn gói và cải tạo nhà cũ tại TP.HCM. Hồ sơ thi công đầy đủ, giám sát tại công trình.",
   },
   "/mau-nha": {
-    title: "Mẫu nhà tân cổ điển và công trình thực tế | Xây Dựng Trung Nguyễn",
+    title: "Công trình thực tế đã thi công | Xây Dựng Trung Nguyễn",
     description:
-      "Xem mẫu biệt thự, nhà phố tân cổ điển và các công trình Xây Dựng Trung Nguyễn đã thiết kế, thi công tại TP.HCM và nhiều tỉnh thành.",
+      "Hình ảnh thật các công trình xây dựng, sửa chữa và cải tạo nhà của Xây Dựng Trung Nguyễn tại TP.HCM và khu vực lân cận.",
   },
   "/du-an": {
     title: "Dự án và mẫu nhà | Xây Dựng Trung Nguyễn",
@@ -48,6 +49,11 @@ export const PAGE_SEO = {
     title: "Tin tức xây nhà, thiết kế, cải tạo | Xây Dựng Trung Nguyễn",
     description:
       "100 bài tin tức theo từ khóa: xây nhà trọn gói, tân cổ điển, phần thô 3.950.000đ/m², cải tạo và báo giá tại TP.HCM.",
+  },
+  "/hoi-dap": {
+    title: "Hỏi đáp xây nhà, báo giá, khảo sát | Xây Dựng Trung Nguyễn",
+    description:
+      "Giải đáp giá xây nhà phần thô 3.950.000đ/m², trọn gói 5.950.000đ/m², khảo sát, khu vực thi công và cách liên hệ Xây Dựng Trung Nguyễn.",
   },
   "/lien-he": {
     title: "Liên hệ và đặt lịch khảo sát | Xây Dựng Trung Nguyễn",
@@ -223,6 +229,7 @@ export function pageSeoFromCms(pathname, cms) {
       type: "website",
       reviews: path === "/" ? cms.reviews : undefined,
       pricePacks: path === "/bao-gia" ? cms.pricePacks : undefined,
+      faq: path === "/" || path === "/hoi-dap" ? SITE_FAQS : undefined,
       breadcrumbs:
         path === "/"
           ? []

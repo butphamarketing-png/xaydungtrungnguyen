@@ -27,7 +27,7 @@ export function kindOf(slug) {
 }
 
 export const lists = {
-  projects: { title: "Mẫu nhà", kicker: "Mẫu nhà", items: projects, intro: "Công trình tiêu biểu từ tư liệu mới và các dự án đã thiết kế, thi công." },
+  projects: { title: "Công trình thực tế", kicker: "Công trình", items: projects, intro: "Hình ảnh thật các công trình Xây Dựng Trung Nguyễn đã và đang thi công." },
   products: { title: "Sản phẩm", kicker: "Sản phẩm", items: products, intro: "Nội thất và combo từ xưởng sản xuất của Xây Dựng Trung Nguyễn." },
   services: { title: "Dịch vụ", kicker: "Dịch vụ", items: services, intro: "Thiết kế, xây dựng và cải tạo nhà ở — toàn bộ bài viết gốc được giữ lại." },
   news: {

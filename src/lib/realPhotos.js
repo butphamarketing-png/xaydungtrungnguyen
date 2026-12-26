@@ -1,4 +1,4 @@
-export const REAL_PHOTOS = Array.from({ length: 31 }, (_, i) => `/cong-trinh/tn-${String(i + 1).padStart(2, "0")}.jpg`);
+export const REAL_PHOTOS = Array.from({ length: 36 }, (_, i) => `/cong-trinh/tn-${String(i + 1).padStart(2, "0")}.jpg`);
 export const MAIN_PHOTOS = REAL_PHOTOS.slice(0, 10);
 
 const KEEP = /^\/(cong-trinh\/tn-|home\/y-tuong-hoan-thien|logo|zalo|loader-|favicon|icon)|^\/[^?]*\.svg(\?|$)|^data:|^blob:/i;

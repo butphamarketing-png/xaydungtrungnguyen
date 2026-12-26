@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCms } from "../lib/cms.js";
-import { isWorkshopProduct, uniqueHouses } from "../lib/studio.js";
+import { isWorkshopProduct } from "../lib/studio.js";
+import { SITE_PHOTOS } from "../lib/sitePhotos.js";
 import { KEYWORD_GROUPS } from "../data/keywords.js";
 import PageHero from "../components/PageHero.jsx";
 import BookingCta from "../components/BookingCta.jsx";
@@ -35,12 +36,12 @@ export default function ListPage({ kind }) {
       <div className="page-body">
         {projects ? (
           <div className="project-grid" style={{ marginBottom: "2.5rem" }}>
-            {uniqueHouses(cms.studio).map((p, idx) => (
-              <Link key={p.src + idx} className="project-card" to="/mau-nha">
+            {SITE_PHOTOS.map((p, idx) => (
+              <div key={p.src} className="project-card">
                 <SmartImg src={p.src} alt={p.title} />
                 <span className="num">{String(idx + 1).padStart(2, "0")}</span>
                 <span className="name">{p.title}</span>
-              </Link>
+              </div>
             ))}
           </div>
         ) : null}
@@ -59,8 +60,9 @@ export default function ListPage({ kind }) {
             </button>
           </div>
         ) : null}
-        <div className={kind === "news" ? "news-grid list" : projects ? "project-grid" : "grid-3"}>
-          {(kind === "news" ? filtered : productItems).map((p, idx) =>
+        {projects ? null : (
+        <div className={kind === "news" ? "news-grid list" : "grid-3"}>
+          {(kind === "news" ? filtered : productItems).map((p) =>
             kind === "news" ? (
               <Link key={p.slug} to={`/${p.slug}`} className="news-card">
                 <SmartImg src={p.image} alt={p.title} />
@@ -68,12 +70,6 @@ export default function ListPage({ kind }) {
                   {p.date ? <time>{p.date}</time> : null}
                   <h3>{p.title}</h3>
                 </div>
-              </Link>
-            ) : projects ? (
-              <Link key={p.slug} to={`/${p.slug}`} className="project-card">
-                <SmartImg src={p.image} alt={p.title} />
-                <span className="num">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="name">{p.title}</span>
               </Link>
             ) : (
               <Link key={p.slug} to={`/${p.slug}`} className="card">
@@ -83,6 +79,7 @@ export default function ListPage({ kind }) {
             ),
           )}
         </div>
+        )}
       </div>
       <BookingCta />
     </article>

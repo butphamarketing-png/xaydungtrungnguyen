@@ -8,6 +8,7 @@ import Contact from "./pages/Contact.jsx";
 import Services from "./pages/Services.jsx";
 import Pricing from "./pages/Pricing.jsx";
 import LoBan from "./pages/LoBan.jsx";
+import FaqPage from "./pages/FaqPage.jsx";
 import { KeywordHub, KeywordPage } from "./pages/Keywords.jsx";
 import AdminApp from "./adminbp/AdminApp.jsx";
 
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/bao-gia" element={<Pricing />} />
         <Route path="/thuoc-lo-ban" element={<LoBan />} />
         <Route path="/tin-tuc" element={<ListPage kind="news" />} />
+        <Route path="/hoi-dap" element={<FaqPage />} />
         <Route path="/lien-he" element={<Contact />} />
         <Route path="/tu-khoa" element={<KeywordHub />} />
         <Route path="/tu-khoa/:slug" element={<KeywordPage />} />

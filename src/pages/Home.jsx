@@ -8,6 +8,7 @@ import ConsultBlock from "../components/ConsultBlock.jsx";
 import StatsBar from "../components/StatsBar.jsx";
 import SmartImg from "../components/SmartImg.jsx";
 import HeroVideo from "../components/HeroVideo.jsx";
+import FaqBlock from "../components/FaqBlock.jsx";
 
 export default function Home() {
   const cms = useCms();
@@ -103,6 +104,8 @@ export default function Home() {
       <BuildCalc />
 
       <ConsultBlock />
+
+      <FaqBlock compact />
 
       <section className="pad journal">
         <div className="journal-head">
