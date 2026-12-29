@@ -1,9 +1,9 @@
-import { getOverlay, isSupabaseConfigured, setOverlay } from "../lib/api/supabase.js";
+import { getOverlay, isCmsStoreConfigured, setOverlay } from "../lib/api/cms-store.js";
 import { methodNotAllowed, readJson, send } from "../lib/api/http.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, "POST");
-  if (!isSupabaseConfigured()) return send(res, 503, { ok: false, error: "Supabase chưa cấu hình" });
+  if (!isCmsStoreConfigured()) return send(res, 503, { ok: false, error: "Kho dữ liệu website chưa cấu hình" });
   try {
     const raw = await readJson(req);
     const entry = {

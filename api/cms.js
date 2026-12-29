@@ -1,4 +1,4 @@
-import { getOverlay } from "../lib/api/supabase.js";
+import { getOverlay } from "../lib/api/cms-store.js";
 import { methodNotAllowed, send } from "../lib/api/http.js";
 
 export default async function handler(req, res) {

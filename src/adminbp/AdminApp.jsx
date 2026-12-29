@@ -15,6 +15,7 @@ import {
   ReviewsEditor,
   SettingsEditor,
   StudioEditor,
+  VideosEditor,
   VisitsEditor,
 } from "./pages.jsx";
 import { BlocksEditor, FaqEditor, NavEditor, ShowcaseEditor } from "./site-editors.jsx";
@@ -62,6 +63,7 @@ export default function AdminApp() {
           <Route path="bao-gia" element={<PricingEditor />} />
           <Route path="trang" element={<PagesEditor />} />
           <Route path="thu-vien" element={<StudioEditor />} />
+          <Route path="video" element={<VideosEditor />} />
           <Route path="danh-gia" element={<ReviewsEditor />} />
           <Route path="dat-lich" element={<BookingsEditor />} />
           <Route path="chat" element={<ChatInbox />} />

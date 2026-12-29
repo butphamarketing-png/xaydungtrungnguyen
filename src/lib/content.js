@@ -6,7 +6,7 @@ export const site = {
   ...cmsSite,
   facebook: cmsSite.facebook || "",
   messenger: cmsSite.messenger || "",
-  phone2: cmsSite.phone2 || "0977 359 439",
+  phone2: cmsSite.phone2 || "0767 418 144",
   logo: "/logo.png",
   logoMenu: "/logo-menu.png",
   aboutImage: "/cong-trinh/tn-73.jpg",

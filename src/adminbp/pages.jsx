@@ -40,7 +40,8 @@ const LINKS = [
   { href: "/adminbp/hoi-dap", label: "Hỏi đáp", desc: "FAQ và chat" },
   { href: "/adminbp/trang", label: "Trang nội dung", desc: "Giới thiệu, liên hệ" },
   { href: "/adminbp/thu-vien", label: "Thư viện", desc: "Album studio" },
-  { href: "/adminbp/kho-anh", label: "Kho ảnh", desc: "Supabase Storage" },
+  { href: "/adminbp/video", label: "Video công trình", desc: "Clip thi công trên website" },
+  { href: "/adminbp/kho-anh", label: "Kho ảnh", desc: "Ảnh và video tải lên" },
   { href: "/adminbp/truy-cap", label: "Lượt truy cập", desc: "Khách xem website" },
 ];
 
@@ -189,16 +190,16 @@ export function Dashboard() {
       </nav>
       <div className="adminbp-status-grid">
         <article className={`adminbp-status-card ${status?.supabase?.ok ? "is-ok" : ""}`}>
-          <small>Supabase</small>
+          <small>Kho CMS</small>
           <strong>
-            {status?.supabase?.ok ? "Đã kết nối" : status?.supabase?.configured ? "Lỗi schema" : "Chưa cấu hình"}
+            {status?.supabase?.ok ? "Đã kết nối" : status?.supabase?.configured ? "Lỗi kho" : "Chưa cấu hình"}
           </strong>
-          <span>{status?.supabase?.error || "CMS JSON lưu bảng cms_docs"}</span>
+          <span>{status?.supabase?.error || status?.supabase?.label || "Nội dung website lưu trên máy chủ"}</span>
         </article>
         <article className={`adminbp-status-card ${status?.storage?.ok ? "is-ok" : ""}`}>
-          <small>Supabase Storage</small>
+          <small>Kho ảnh / video</small>
           <strong>{status?.storage?.ok ? "Đã kết nối" : "Chưa cấu hình"}</strong>
-          <span>{status?.storage?.bucket || status?.storage?.error || "Kho ảnh / video"}</span>
+          <span>{status?.storage?.bucket || status?.storage?.error || "File tải lên từ admin"}</span>
         </article>
         <article className="adminbp-status-card is-ok">
           <small>Nội dung</small>
@@ -242,11 +243,11 @@ export function Dashboard() {
           type="button"
           className="danger"
           onClick={() => {
-            if (confirm("Xóa toàn bộ chỉnh sửa CMS trên Supabase và khôi phục nội dung gốc?")) {
+            if (confirm("Xóa toàn bộ chỉnh sửa CMS và khôi phục nội dung gốc?")) {
               resetCms();
               flushCms()
                 .then(() => setMessage("Đã khôi phục nội dung gốc"))
-                .catch((err) => setMessage(err.message || "Khôi phục local, chưa ghi được Supabase"));
+                .catch((err) => setMessage(err.message || "Khôi phục local, chưa ghi được máy chủ"));
             }
           }}
         >
@@ -267,7 +268,7 @@ export function Dashboard() {
                 await flushCms();
                 setMessage("Đã nhập dữ liệu CMS");
               } catch (err) {
-                setMessage(err.message || "Đã nhập local, chưa ghi được Supabase");
+                setMessage(err.message || "Đã nhập local, chưa ghi được máy chủ");
               }
             });
           }}
@@ -585,7 +586,7 @@ export function PostsEditor({ kind, title, hint }) {
       setMessage("Đã lưu bài viết");
       if (!stay) setDraft(null);
     } catch (err) {
-      setMessage(err.message || "Lưu thất bại. Kiểm tra đăng nhập và Supabase.");
+      setMessage(err.message || "Lưu thất bại. Kiểm tra đăng nhập và kho dữ liệu.");
     } finally {
       setSaving(false);
     }
@@ -1029,7 +1030,7 @@ export function BookingsEditor() {
     <>
       <div className="adminbp-page-head">
         <h1>Đặt lịch</h1>
-        <p>Yêu cầu khách gửi từ form website, lưu trên Supabase.</p>
+        <p>Yêu cầu khách gửi từ form website.</p>
       </div>
       <div className="adminbp-form">
         <CardList title={`${bookings.length} yêu cầu`}>
@@ -1050,6 +1051,54 @@ export function BookingsEditor() {
             <p>Chưa có yêu cầu đặt lịch.</p>
           )}
         </CardList>
+      </div>
+    </>
+  );
+}
+
+export function VideosEditor() {
+  const cms = useCms();
+  const [videos, setVideos] = useState(cms.videos);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    setVideos(cms.videos);
+  }, [cms.videos]);
+
+  return (
+    <>
+      <div className="adminbp-page-head">
+        <h1>Video công trình</h1>
+        <p>Clip hiện trên trang chủ và trang công trình. Có thể dán URL hoặc tải file MP4.</p>
+      </div>
+      <div className="adminbp-form">
+        <CardList
+          title="Danh sách video"
+          onAdd={() => setVideos([...(videos || []), { src: "", poster: "/cong-trinh/tn-73.jpg", title: "Video mới", cat: "dansu" }])}
+        >
+          {(videos || []).map((item, i) => (
+            <article key={i} className="adminbp-item">
+              <div className="adminbp-grid">
+                <Field label="Tiêu đề" value={item.title} onChange={(v) => setVideos(videos.map((x, n) => (n === i ? { ...x, title: v } : x)))} />
+                <Field label="Nhóm" value={item.cat} onChange={(v) => setVideos(videos.map((x, n) => (n === i ? { ...x, cat: v } : x)))} />
+                <Field label="URL video" value={item.src} onChange={(v) => setVideos(videos.map((x, n) => (n === i ? { ...x, src: v } : x)))} span2 />
+                <ImageField label="Ảnh poster" value={item.poster} onChange={(v) => setVideos(videos.map((x, n) => (n === i ? { ...x, poster: v } : x)))} />
+              </div>
+              <ItemActions
+                onUp={() => setVideos(moveItem(videos, i, -1))}
+                onDown={() => setVideos(moveItem(videos, i, 1))}
+                onRemove={() => setVideos(videos.filter((_, n) => n !== i))}
+              />
+            </article>
+          ))}
+        </CardList>
+        <SaveBar
+          message={message}
+          onSave={() => {
+            patchCms({ videos });
+            setMessage("Đã lưu video");
+          }}
+        />
       </div>
     </>
   );
@@ -1076,7 +1125,7 @@ export function MediaEditor() {
     if (!file) return;
     try {
       await uploadAdminFile(file);
-      setMessage("Đã tải lên Supabase Storage");
+      setMessage("Đã tải lên kho ảnh");
       await load();
     } catch (err) {
       setMessage(err.message || "Upload thất bại");
@@ -1087,7 +1136,7 @@ export function MediaEditor() {
     <>
       <div className="adminbp-page-head">
         <h1>Kho ảnh</h1>
-        <p>File lưu Supabase Storage, URL dùng trong bài viết và các khối website.</p>
+        <p>File lưu trên máy chủ, URL dùng trong bài viết và các khối website.</p>
       </div>
       <div className="adminbp-upload">
         <div>

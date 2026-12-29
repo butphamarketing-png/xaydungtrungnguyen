@@ -25,6 +25,7 @@ import {
   defaultAlbum,
   defaultShowcase,
 } from "./cms-defaults.js";
+import { SITE_VIDEOS as defaultVideos } from "./sitePhotos.js";
 
 const STORAGE = "tn-cms-v1";
 const AUTH = "tn-adminbp-auth";
@@ -124,7 +125,7 @@ export const defaultPages = {
   contact: {
     kicker: "Liên hệ",
     title: "Đặt lịch hẹn tư vấn",
-    lead: "Gửi yêu cầu bên dưới hoặc gọi 0767 135 189 – 0977 359 439. Văn phòng: 27/5 An Bình, phường Dĩ An, TP.HCM.",
+    lead: "Gửi yêu cầu bên dưới hoặc gọi 0767 135 189 – 0767 418 144. Văn phòng: 27/5 An Bình, phường Dĩ An, TP.HCM.",
   },
   loban: {
     kicker: "Phong thủy",
@@ -158,6 +159,7 @@ const emptyOverlay = () => ({
   chat: {},
   faqBlock: {},
   lobanGuide: {},
+  videos: null,
   posts: { overrides: {}, deleted: [], added: { projects: [], products: [], services: [], news: [], extras: [] } },
   bookings: [],
   media: [],
@@ -211,7 +213,6 @@ async function persistRemote() {
     body: JSON.stringify(overlay),
   });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 503) return;
   if (!res.ok || data.ok === false) {
     throw new Error(data.error || `CMS save HTTP ${res.status}`);
   }
@@ -353,6 +354,13 @@ export async function logoutRemote() {
 export function getCms() {
   if (snapshot) return snapshot;
   const site = { ...defaultSite, ...(overlay.site || {}) };
+  const swapOldPhone = (value) =>
+    String(value || "")
+      .replace(/0977\s*359\s*439/g, "0767 418 144")
+      .replace(/0977359439/g, "0767418144");
+  site.phone2 = swapOldPhone(site.phone2) || defaultSite.phone2;
+  site.hotline = swapOldPhone(site.hotline) || defaultSite.hotline;
+  site.aboutHtml = swapOldPhone(site.aboutHtml);
   const deadPdf = !site.profilePdf || /\/upload\/files\/ho-so-nang-luc/i.test(String(site.profilePdf));
   if (deadPdf) site.profilePdf = "";
   const logo = String(site.logo || "");
@@ -423,7 +431,11 @@ export function getCms() {
       },
       services: { ...defaultPages.services, ...(overlay.pages?.services || {}) },
       pricing: { ...defaultPages.pricing, ...(overlay.pages?.pricing || {}) },
-      contact: { ...defaultPages.contact, ...(overlay.pages?.contact || {}) },
+      contact: {
+        ...defaultPages.contact,
+        ...(overlay.pages?.contact || {}),
+        lead: swapOldPhone((overlay.pages?.contact || {}).lead || defaultPages.contact.lead),
+      },
       loban: { ...defaultPages.loban, ...(overlay.pages?.loban || {}) },
       faq: { ...defaultPages.faq, ...(overlay.pages?.faq || {}) },
       keywords: { ...defaultPages.keywords, ...(overlay.pages?.keywords || {}) },
@@ -466,6 +478,7 @@ export function getCms() {
       ...(overlay.lobanGuide || {}),
       items: overlay.lobanGuide?.items?.length ? overlay.lobanGuide.items : defaultLobanGuide.items,
     },
+    videos: overlay.videos?.length ? overlay.videos : defaultVideos,
     counts: {
       projects: projects.length,
       products: products.length,

@@ -57,7 +57,7 @@ export const PAGE_SEO = {
   },
   "/lien-he": {
     title: "Liên hệ và đặt lịch khảo sát | Xây Dựng Trung Nguyễn",
-    description: "Liên hệ Xây Dựng Trung Nguyễn: 0767 135 189 – 0977 359 439. 27/5 An Bình, phường Dĩ An, TP.HCM.",
+    description: "Liên hệ Xây Dựng Trung Nguyễn: 0767 135 189 – 0767 418 144. 27/5 An Bình, phường Dĩ An, TP.HCM.",
   },
   "/tu-khoa": {
     title: "100 từ khóa xây nhà tân cổ điển, trọn gói, cải tạo | Xây Dựng Trung Nguyễn",

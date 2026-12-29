@@ -70,7 +70,7 @@ export const defaultChat = {
   greeting:
     "Xin chào, mình là trợ lý Xây Dựng Trung Nguyễn. Bạn hỏi về giá xây nhà, khảo sát hoặc khu vực thi công nhé.",
   fallback:
-    "Mình chưa khớp được câu hỏi này với thông tin trên website. Bạn gọi 0767 135 189 – 0977 359 439 hoặc nhắn Zalo để được tư vấn trực tiếp.",
+    "Mình chưa khớp được câu hỏi này với thông tin trên website. Bạn gọi 0767 135 189 – 0767 418 144 hoặc nhắn Zalo để được tư vấn trực tiếp.",
   notifyEmail: "butphamarketing@gmail.com",
 };
 

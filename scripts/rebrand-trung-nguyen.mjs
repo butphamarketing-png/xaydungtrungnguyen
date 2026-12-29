@@ -25,7 +25,7 @@ function rebrandText(input) {
   t = t.replace(/098\.4444\.504/g, "0767 135 189");
   t = t.replace(/0984444504/g, "0767135189");
   t = t.replace(/\+84984444504/g, "+84767135189");
-  t = t.replace(/08 6857 7057/g, "0767 135 189 – 0977 359 439");
+  t = t.replace(/08 6857 7057/g, "0767 135 189 – 0767 418 144");
   t = t.replace(/942\/2\/7 Kha Vạn Cân, KP 2, Phường Trường Thọ, Tp\. Thủ Đức/g, ADDRESS);
   t = t.replace(/website chính thức vietdungphat\.com/gi, "tại phường Dĩ An, TP.HCM");
   t = t.replace(/https?:\/\/(www\.)?facebook\.com\/vietdungphat\/?/gi, "#");
@@ -51,7 +51,7 @@ const data = walk(JSON.parse(fs.readFileSync(contentPath, "utf8")));
 data.site.name = COMPANY;
 data.site.shortName = SHORT;
 data.site.tagline = "Uy tín – Chất lượng – Tận tâm";
-data.site.hotline = "0767 135 189 – 0977 359 439";
+data.site.hotline = "0767 135 189 – 0767 418 144";
 data.site.phone = "0767 135 189";
 data.site.email = "";
 data.site.address = ADDRESS;
@@ -87,7 +87,7 @@ data.site.aboutHtml = `<div class="detail">
 <li>Thi công nhà phố, biệt thự theo hồ sơ và hiện trạng.</li>
 <li>Thi công và hoàn thiện công trình dân dụng.</li>
 </ul>
-<p>Hotline: <a href="tel:0767135189">0767 135 189</a> – <a href="tel:0977359439">0977 359 439</a>.</p>
+<p>Hotline: <a href="tel:0767135189">0767 135 189</a> – <a href="tel:0767418144">0767 418 144</a>.</p>
 </div>`;
 fs.writeFileSync(contentPath, JSON.stringify(data));
 

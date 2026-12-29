@@ -1,23 +1,30 @@
 import Busboy from "busboy";
+import { handleUpload } from "@vercel/blob/client";
 import { isAdmin } from "../../lib/api/auth.js";
+import { isBlobConfigured } from "../../lib/api/blob-store.js";
+import { storeKind, uploadStoredFile, upsertMedia } from "../../lib/api/cms-store.js";
 import { methodNotAllowed, readJson, send } from "../../lib/api/http.js";
-import {
-  contentTypeFor,
-  createSignedUpload,
-  isSupabaseConfigured,
-  upsertMedia,
-  uploadMediaObject,
-} from "../../lib/api/supabase.js";
+import { contentTypeFor, createSignedUpload, isSupabaseConfigured } from "../../lib/api/supabase.js";
 
 const MAX_BYTES = 50 * 1024 * 1024;
 const ALLOWED = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".pdf", ".mp4"]);
+const ALLOWED_TYPES = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/svg+xml",
+  "image/avif",
+  "application/pdf",
+  "video/mp4",
+];
 
 function extOf(name) {
   const original = name || "upload";
   return original.includes(".") ? `.${original.split(".").pop().toLowerCase()}` : "";
 }
 
-function mediaItem({ id, name, url, key, size, type }) {
+function mediaItem({ id, name, url, key, size, type, storage }) {
   return {
     id,
     name,
@@ -25,7 +32,7 @@ function mediaItem({ id, name, url, key, size, type }) {
     key,
     size: Number(size) || 0,
     type: type || "",
-    storage: "supabase",
+    storage: storage || storeKind(),
     uploadedAt: new Date().toISOString(),
   };
 }
@@ -65,22 +72,51 @@ function parseFromBuffer(req, raw) {
 export default async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, "POST");
   if (!isAdmin(req)) return send(res, 401, { ok: false, error: "Unauthorized" });
-  if (!isSupabaseConfigured()) {
-    return send(res, 503, { ok: false, error: "Supabase chưa cấu hình. Điền SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY." });
+  if (!isSupabaseConfigured() && !isBlobConfigured() && process.env.VERCEL) {
+    return send(res, 503, { ok: false, error: "Kho ảnh chưa cấu hình" });
   }
 
   const ctype = String(req.headers["content-type"] || "");
   try {
     if (ctype.includes("application/json")) {
       const body = await readJson(req);
+      if (body?.type === "blob.generate-client-token" || body?.type === "blob.upload-completed") {
+        if (!isBlobConfigured()) return send(res, 503, { ok: false, error: "Kho ảnh chưa cấu hình" });
+        const json = await handleUpload({
+          body,
+          request: req,
+          onBeforeGenerateToken: async (pathname) => {
+            if (!isAdmin(req)) throw new Error("Unauthorized");
+            const ext = extOf(pathname);
+            if (!ALLOWED.has(ext)) throw new Error(`Định dạng không hỗ trợ: ${ext || "không rõ"}`);
+            return {
+              allowedContentTypes: ALLOWED_TYPES,
+              maximumSizeInBytes: MAX_BYTES,
+              addRandomSuffix: false,
+              allowOverwrite: true,
+              tokenPayload: pathname,
+            };
+          },
+        });
+        return send(res, 200, json);
+      }
       if (body.action === "sign") {
         const original = String(body.filename || "upload");
         const ext = extOf(original);
         if (!ALLOWED.has(ext)) return send(res, 400, { ok: false, error: `Định dạng không hỗ trợ: ${ext || "không rõ"}` });
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-        const key = `uploads/vietdungphat/${id}${ext}`;
-        const signed = await createSignedUpload({ key });
-        return send(res, 200, { ok: true, data: { ...signed, id, name: original } });
+        const key = `uploads/trungnguyen/${id}${ext}`;
+        if (isSupabaseConfigured()) {
+          const signed = await createSignedUpload({ key });
+          return send(res, 200, { ok: true, data: { ...signed, id, name: original, mode: "put" } });
+        }
+        if (isBlobConfigured()) {
+          return send(res, 200, {
+            ok: true,
+            data: { mode: "blob-client", id, name: original, key, pathname: key },
+          });
+        }
+        return send(res, 503, { ok: false, error: "Kho ảnh chưa cấu hình" });
       }
       if (body.action === "complete") {
         const item = mediaItem({
@@ -90,6 +126,7 @@ export default async function handler(req, res) {
           key: String(body.key || ""),
           size: body.size,
           type: String(body.type || ""),
+          storage: String(body.storage || storeKind()),
         });
         if (!item.url || !item.key) return send(res, 400, { ok: false, error: "Thiếu URL file" });
         await upsertMedia(item);
@@ -104,8 +141,8 @@ export default async function handler(req, res) {
     const ext = extOf(original);
     if (!ALLOWED.has(ext)) return send(res, 400, { ok: false, error: `Định dạng không hỗ trợ: ${ext}` });
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const key = `uploads/vietdungphat/${id}${ext}`;
-    const uploaded = await uploadMediaObject({
+    const key = `uploads/trungnguyen/${id}${ext}`;
+    const uploaded = await uploadStoredFile({
       key,
       body: file.buffer,
       contentType: file.mimeType || contentTypeFor(ext),
@@ -117,6 +154,7 @@ export default async function handler(req, res) {
       key: uploaded.key,
       size: file.buffer.length,
       type: file.mimeType || "",
+      storage: uploaded.storage || storeKind(),
     });
     await upsertMedia(item);
     send(res, 200, { ok: true, data: item });

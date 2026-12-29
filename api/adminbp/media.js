@@ -1,6 +1,5 @@
 import { isAdmin } from "../../lib/api/auth.js";
-import { deleteObject as deleteR2Object } from "../../lib/api/r2.js";
-import { deleteMediaObject, deleteMediaRow, getMediaRow, listMedia } from "../../lib/api/supabase.js";
+import { deleteMediaItem, listMedia } from "../../lib/api/cms-store.js";
 import { methodNotAllowed, send } from "../../lib/api/http.js";
 
 export default async function handler(req, res) {
@@ -18,14 +17,7 @@ export default async function handler(req, res) {
     const keyHint = url.searchParams.get("key");
     if (!id) return send(res, 400, { ok: false, error: "Thiếu id" });
     try {
-      const row = await getMediaRow(id);
-      const key = row?.key || keyHint;
-      const storage = row?.storage || "supabase";
-      if (key) {
-        if (storage === "r2") await deleteR2Object(key);
-        else await deleteMediaObject(key);
-      }
-      await deleteMediaRow(id);
+      await deleteMediaItem(id, keyHint);
       return send(res, 200, { ok: true });
     } catch (error) {
       return send(res, 500, { ok: false, error: error.message });

@@ -21,7 +21,7 @@ export const SITE_FAQS = [
   },
   {
     q: "Khảo sát nhà có mất phí không?",
-    a: "Khảo sát nhà được hỗ trợ theo lịch hẹn. Bạn để lại số điện thoại hoặc gọi 0767 135 189 – 0977 359 439 để đặt lịch.",
+    a: "Khảo sát nhà được hỗ trợ theo lịch hẹn. Bạn để lại số điện thoại hoặc gọi 0767 135 189 – 0767 418 144 để đặt lịch.",
     keys: ["khảo sát", "khao sat", "miễn phí", "mien phi", "đặt lịch", "dat lich"],
   },
   {
@@ -36,7 +36,7 @@ export const SITE_FAQS = [
   },
   {
     q: "Liên hệ bằng cách nào?",
-    a: "Hotline 0767 135 189 – 0977 359 439. Zalo: https://zalo.me/0767135189. Bạn cũng có thể để lại thông tin ở trang Liên hệ để được gọi lại.",
+    a: "Hotline 0767 135 189 – 0767 418 144. Zalo: https://zalo.me/0767135189. Bạn cũng có thể để lại thông tin ở trang Liên hệ để được gọi lại.",
     keys: ["liên hệ", "lien he", "hotline", "số điện thoại", "zalo", "gọi"],
   },
   {

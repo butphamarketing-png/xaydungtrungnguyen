@@ -1,6 +1,6 @@
 import { isAdmin } from "../../lib/api/auth.js";
+import { getOverlay, isCmsStoreConfigured, setOverlay } from "../../lib/api/cms-store.js";
 import { methodNotAllowed, readJson, send } from "../../lib/api/http.js";
-import { getOverlay, healthSupabase, isSupabaseConfigured, setOverlay } from "../../lib/api/supabase.js";
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   }
   if (req.method === "POST") {
     if (!isAdmin(req)) return send(res, 401, { ok: false, error: "Unauthorized" });
-    if (!isSupabaseConfigured()) return send(res, 503, { ok: false, error: "Supabase chưa cấu hình" });
+    if (!isCmsStoreConfigured()) return send(res, 503, { ok: false, error: "Kho dữ liệu website chưa cấu hình" });
     try {
       const body = await readJson(req);
       await setOverlay(body && typeof body === "object" ? body : {});
@@ -25,5 +25,3 @@ export default async function handler(req, res) {
   }
   return methodNotAllowed(res, "GET, POST");
 }
-
-export { healthSupabase };

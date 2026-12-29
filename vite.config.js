@@ -27,6 +27,7 @@ const SPA_ROUTES = [
   "adminbp/bao-gia",
   "adminbp/trang",
   "adminbp/thu-vien",
+  "adminbp/video",
   "adminbp/danh-gia",
   "adminbp/dat-lich",
   "adminbp/chat",

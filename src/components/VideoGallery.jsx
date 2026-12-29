@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { SITE_VIDEOS } from "../lib/sitePhotos.js";
+import { useCms } from "../lib/cms.js";
 
 export default function VideoGallery({ compact = false }) {
+  const { videos } = useCms();
   const [active, setActive] = useState(null);
-  const items = compact ? SITE_VIDEOS.slice(0, 4) : SITE_VIDEOS;
+  const items = compact ? (videos || []).slice(0, 4) : videos || [];
 
   return (
     <section className={`pad video-board${compact ? " is-compact" : ""}`} id="video-cong-trinh">

@@ -40,6 +40,7 @@ const NAV_GROUPS = [
       { to: "/adminbp/danh-gia", label: "Đánh giá", icon: "M12 3l2.2 5.6L20 9.7l-4 3.8L17.2 20 12 16.8 6.8 20 8 13.5 4 9.7l5.8-1.1z" },
       { to: "/adminbp/hoi-dap", label: "FAQ", icon: "M5 5h14v10H8l-3 3z" },
       { to: "/adminbp/cong-trinh", label: "Ảnh công trình", icon: "M4 5h16v14H4zM4 16l4.5-4 3 3 2.5-2.5L20 16M9 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" },
+      { to: "/adminbp/video", label: "Video công trình", icon: "M4 7h12v10H4zM16 10l4-2v8l-4-2z" },
     ],
   },
   {
@@ -77,6 +78,7 @@ const PAGE_TITLES = {
   "/adminbp/danh-gia": "Đánh giá",
   "/adminbp/hoi-dap": "FAQ",
   "/adminbp/cong-trinh": "Ảnh công trình",
+  "/adminbp/video": "Video công trình",
   "/adminbp/menu": "Menu website",
   "/adminbp/trang": "Trang nội dung",
   "/adminbp/cai-dat": "Thông tin website",
@@ -264,7 +266,7 @@ export function CazoDropzone({ value, onChange, hint = "Width: 800 px - Height: 
       const item = await uploadAdminFile(file);
       onChange(item.url);
     } catch (err) {
-      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và Supabase.");
+      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và kho ảnh.");
     }
   }
   function onFile(e) {
@@ -306,7 +308,7 @@ export function PhotoBox({ label, hint, value, onChange }) {
       const item = await uploadAdminFile(file);
       onChange(item.url);
     } catch (err) {
-      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và Supabase.");
+      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và kho ảnh.");
     }
   }
   return (
@@ -416,7 +418,7 @@ export function ImageField({ label, value, onChange }) {
       const item = await uploadAdminFile(file);
       onChange(item.url);
     } catch (err) {
-      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và Supabase.");
+      alert(err.message || "Upload thất bại. Kiểm tra đăng nhập và kho ảnh.");
     }
   }
   return (
@@ -445,7 +447,7 @@ export function SaveBar({ message, onSave, label = "Lưu thay đổi" }) {
             await onSave();
             await flushCms();
           } catch (err) {
-            alert(err.message || "Lưu thất bại. Kiểm tra đăng nhập và Supabase.");
+            alert(err.message || "Lưu thất bại. Kiểm tra đăng nhập và kho dữ liệu.");
           } finally {
             setSaving(false);
           }

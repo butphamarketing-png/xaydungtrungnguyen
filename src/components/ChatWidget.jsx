@@ -95,7 +95,7 @@ export default function ChatWidget() {
       : "Đã nhận thêm tin nhắn của bạn.";
     const answer = hit?.a || chat.fallback;
     const follow =
-      "Nhân viên sẽ phản hồi ngay trên khung chat này. Nếu cần gấp, gọi 0767 135 189 – 0977 359 439 hoặc nhắn Zalo.";
+      "Nhân viên sẽ phản hồi ngay trên khung chat này. Nếu cần gấp, gọi 0767 135 189 – 0767 418 144 hoặc nhắn Zalo.";
     return first ? [ack, answer, follow] : [ack, answer];
   }
 

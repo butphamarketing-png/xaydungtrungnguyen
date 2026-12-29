@@ -1,5 +1,5 @@
 import { methodNotAllowed, readJson, send } from "../lib/api/http.js";
-import { isSupabaseConfigured } from "../lib/api/supabase.js";
+import { isCmsStoreConfigured } from "../lib/api/cms-store.js";
 import { recordVisit } from "../lib/api/visits.js";
 
 function isBot(ua) {
@@ -9,7 +9,7 @@ function isBot(ua) {
 export default async function handler(req, res) {
   if (req.method !== "POST") return methodNotAllowed(res, "POST");
   if (isBot(req.headers["user-agent"] || "")) return send(res, 200, { ok: true, skipped: true });
-  if (!isSupabaseConfigured()) return send(res, 200, { ok: true, skipped: true });
+  if (!isCmsStoreConfigured()) return send(res, 200, { ok: true, skipped: true });
   try {
     const raw = await readJson(req);
     const path = String(raw.path || "").split("?")[0].replace(/\/+$/, "") || "/";

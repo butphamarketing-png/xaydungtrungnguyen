@@ -1,3 +1,5 @@
+import { upload as uploadBlob } from "@vercel/blob/client";
+
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_IMAGE_EDGE = 1920;
 
@@ -66,6 +68,33 @@ export async function uploadAdminFile(file) {
   const signed = await readApi(signRes);
   if (!signed.data.ok) throw new Error(signed.data.error || "Không tạo được chỗ lưu file");
   const ticket = signed.data.data;
+
+  if (ticket.mode === "blob-client") {
+    const blob = await uploadBlob(ticket.pathname, prepared, {
+      access: "public",
+      handleUploadUrl: "/api/adminbp/upload",
+      contentType: prepared.type || "application/octet-stream",
+      multipart: prepared.size > 4 * 1024 * 1024,
+    });
+    const doneRes = await fetch("/api/adminbp/upload", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "complete",
+        id: ticket.id,
+        key: blob.pathname || ticket.key,
+        url: blob.url,
+        name: prepared.name,
+        size: prepared.size,
+        type: prepared.type,
+        storage: "blob",
+      }),
+    });
+    const done = await readApi(doneRes);
+    if (!done.data.ok) throw new Error(done.data.error || "Upload xong nhưng chưa ghi được kho ảnh");
+    return done.data.data;
+  }
 
   const put = await fetch(ticket.signedUrl, {
     method: "PUT",
