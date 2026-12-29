@@ -1,8 +1,8 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { flushCms, logoutRemote } from "../lib/cms.js";
 import { uploadAdminFile } from "../lib/upload.js";
-import { BpMark, IconMail, IconPhone } from "./icons.jsx";
+import { IconGlobe } from "./icons.jsx";
 
 function NavIco({ d }) {
   return (
@@ -14,149 +14,191 @@ function NavIco({ d }) {
 
 const NAV_GROUPS = [
   {
-    items: [{ to: "/adminbp", end: true, label: "Bảng điều khiển", icon: "M3 10.5 12 3l9 7.5V21H3z" }],
+    id: "dashboard",
+    label: "TỔNG QUAN",
+    items: [{ to: "/adminbp", end: true, label: "Tổng quan", icon: "M3 10.5 12 3l9 7.5V21H3z" }],
   },
   {
     id: "posts",
-    label: "Quản lý bài viết",
+    label: "NỘI DUNG",
     items: [
-      { to: "/adminbp/mau-nha", label: "Công trình", icon: "M3 21V9l9-6 9 6v12H3zM9 21v-7h6v7" },
       { to: "/adminbp/tin-tuc", label: "Tin tức", icon: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" },
       { to: "/adminbp/dich-vu", label: "Dịch vụ", icon: "M8 7V4h8v3M6 7h12v13H6zM10 12h4" },
-    ],
-  },
-  {
-    id: "pages",
-    label: "Quản lý trang tĩnh",
-    items: [
-      { to: "/adminbp/trang-chu", label: "Trang chủ", icon: "M4 11.5 12 5l8 6.5V20H4zM10 20v-6h4v6" },
-      { to: "/adminbp/trang", label: "Giới thiệu / Liên hệ", icon: "M7 3h7l5 5v13H7zM14 3v5h5" },
-      { to: "/adminbp/bao-gia", label: "Bảng báo giá", icon: "M7 4h10v16H7zM10 8h4M10 12h4M10 16h3" },
+      { to: "/adminbp/mau-nha", label: "Công trình", icon: "M3 21V9l9-6 9 6v12H3zM9 21v-7h6v7" },
       { to: "/adminbp/san-pham", label: "Sản phẩm", icon: "M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM12 12v9M3.5 8 12 12l8.5-4" },
+      { to: "/adminbp/chat", label: "Chat khách", icon: "M5 5h14v10H8l-3 3z" },
+      { to: "/adminbp/dat-lich", label: "Hộp thư liên hệ", icon: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" },
     ],
   },
   {
-    id: "media",
-    label: "Quản lý hình ảnh",
+    id: "homepage",
+    label: "TRANG CHỦ",
     items: [
+      { to: "/adminbp/trang-chu", label: "Slideshow / Hero", icon: "M4 11.5 12 5l8 6.5V20H4zM10 20v-6h4v6" },
+      { to: "/adminbp/khoi", label: "Khối trang chủ", icon: "M4 5h16v6H4zM4 13h7v6H4zM13 13h7v6h-7z" },
+      { to: "/adminbp/bao-gia", label: "Bảng báo giá", icon: "M7 4h10v16H7zM10 8h4M10 12h4M10 16h3" },
+      { to: "/adminbp/danh-gia", label: "Đánh giá", icon: "M12 3l2.2 5.6L20 9.7l-4 3.8L17.2 20 12 16.8 6.8 20 8 13.5 4 9.7l5.8-1.1z" },
+      { to: "/adminbp/hoi-dap", label: "FAQ", icon: "M5 5h14v10H8l-3 3z" },
+      { to: "/adminbp/cong-trinh", label: "Ảnh công trình", icon: "M4 5h16v14H4zM4 16l4.5-4 3 3 2.5-2.5L20 16M9 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" },
+    ],
+  },
+  {
+    id: "settings",
+    label: "CẤU HÌNH",
+    items: [
+      { to: "/adminbp/menu", label: "Menu website", icon: "M4 7h16M4 12h16M4 17h10" },
+      { to: "/adminbp/trang", label: "Trang nội dung", icon: "M7 3h7l5 5v13H7zM14 3v5h5" },
+      { to: "/adminbp/cai-dat", label: "Thông tin website", icon: "M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4" },
       { to: "/adminbp/thu-vien", label: "Thư viện ảnh", icon: "M4 5h16v14H4zM4 16l4.5-4 3 3 2.5-2.5L20 16M9 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" },
       { to: "/adminbp/kho-anh", label: "Kho ảnh", icon: "M3 7h7l2 2h9v10H3z" },
     ],
   },
   {
-    id: "contact",
-    label: "Liên hệ",
+    id: "tools",
+    label: "CÔNG CỤ",
     items: [
-      { to: "/adminbp/dat-lich", label: "Đặt lịch", icon: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" },
       { to: "/adminbp/truy-cap", label: "Lượt truy cập", icon: "M4 19V5h16v14zM8 15v-4M12 15V8M16 15v-6" },
-      { to: "/adminbp/danh-gia", label: "Đánh giá", icon: "M12 3l2.2 5.6L20 9.7l-4 3.8L17.2 20 12 16.8 6.8 20 8 13.5 4 9.7l5.8-1.1z" },
-    ],
-  },
-  {
-    id: "system",
-    label: "Thiết lập thông tin",
-    items: [
-      { to: "/adminbp/cai-dat", label: "Cài đặt website", icon: "M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4" },
       { to: "/adminbp/tai-khoan", label: "Tài khoản", icon: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM5 20a7 7 0 0 1 14 0" },
     ],
   },
 ];
 
-function groupHasPath(group, pathname) {
-  return (group.items || []).some((item) => (item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)));
-}
+const PAGE_TITLES = {
+  "/adminbp": "Tổng quan",
+  "/adminbp/tin-tuc": "Tin tức",
+  "/adminbp/dich-vu": "Dịch vụ",
+  "/adminbp/mau-nha": "Công trình",
+  "/adminbp/san-pham": "Sản phẩm",
+  "/adminbp/chat": "Chat khách",
+  "/adminbp/dat-lich": "Hộp thư liên hệ",
+  "/adminbp/trang-chu": "Slideshow / Hero",
+  "/adminbp/khoi": "Khối trang chủ",
+  "/adminbp/bao-gia": "Bảng báo giá",
+  "/adminbp/danh-gia": "Đánh giá",
+  "/adminbp/hoi-dap": "FAQ",
+  "/adminbp/cong-trinh": "Ảnh công trình",
+  "/adminbp/menu": "Menu website",
+  "/adminbp/trang": "Trang nội dung",
+  "/adminbp/cai-dat": "Thông tin website",
+  "/adminbp/thu-vien": "Thư viện ảnh",
+  "/adminbp/kho-anh": "Kho ảnh",
+  "/adminbp/truy-cap": "Lượt truy cập",
+  "/adminbp/tai-khoan": "Tài khoản",
+};
 
 export function AdminShell() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState(() => {
     const initial = {};
     for (const group of NAV_GROUPS) {
-      if (group.id && groupHasPath(group, pathname)) initial[group.id] = true;
+      initial[group.id] = true;
     }
     return initial;
   });
+  const pageTitle = useMemo(() => PAGE_TITLES[pathname] || "Quản trị", [pathname]);
 
-  return (
-    <div className="adminbp-shell">
-      <aside className="adminbp-sidebar">
-        <div className="adminbp-brand">
-          <BpMark className="adminbp-brand-logo" />
+  const sidebar = (
+    <>
+      <div className="adminbp-brand">
+        <span className="adminbp-brand-tile">
+          <img className="adminbp-brand-logo" src="/adminbp/bp-logo.png" alt="Bứt Phá Marketing" />
+        </span>
+        <div>
+          <strong>BỨT PHÁ MARKETING</strong>
+          <small>TRUNG NGUYỄN</small>
+        </div>
+      </div>
+      <nav className="adminbp-nav">
+        {NAV_GROUPS.map((group) => {
+          const open = openGroups[group.id];
+          return (
+            <div key={group.id} className={`adminbp-nav-group${open ? " is-open" : ""}`}>
+              <button
+                type="button"
+                className="adminbp-nav-group-btn"
+                onClick={() => setOpenGroups((s) => ({ ...s, [group.id]: !open }))}
+              >
+                <span>{group.label}</span>
+                <i className="adminbp-caret" aria-hidden />
+              </button>
+              {open
+                ? group.items.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) => (isActive ? "active" : undefined)}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <NavIco d={item.icon} />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  ))
+                : null}
+            </div>
+          );
+        })}
+      </nav>
+      <div className="adminbp-sidebar-foot">
+        <div className="adminbp-userchip">
+          <span>A</span>
           <div>
-            <strong>Xây Dựng Trung Nguyễn</strong>
-            <small>Administrator</small>
+            <strong>admin</strong>
+            <small>Quản trị viên</small>
           </div>
         </div>
-        <p className="adminbp-nav-title">Slidebar</p>
-        <nav className="adminbp-nav">
-          {NAV_GROUPS.map((group, gi) => {
-            if (!group.id) {
-              return group.items.map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => (isActive ? "active" : undefined)}>
-                  <NavIco d={item.icon} />
-                  <span>{item.label}</span>
-                </NavLink>
-              ));
-            }
-            const open = openGroups[group.id] || groupHasPath(group, pathname);
-            return (
-              <div key={group.id || gi} className={`adminbp-nav-group${open ? " is-open" : ""}`}>
-                <button
-                  type="button"
-                  className="adminbp-nav-group-btn"
-                  onClick={() => setOpenGroups((s) => ({ ...s, [group.id]: !open }))}
-                >
-                  <NavIco d="M4 7h16M4 12h16M4 17h10" />
-                  <span>{group.label}</span>
-                  <i className="adminbp-caret" aria-hidden />
-                </button>
-                {open
-                  ? group.items.map((item) => (
-                      <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? "active" : undefined)}>
-                        <NavIco d={item.icon} />
-                        <span>{item.label}</span>
-                      </NavLink>
-                    ))
-                  : null}
-              </div>
-            );
-          })}
-        </nav>
-      </aside>
+        <button
+          type="button"
+          onClick={() => {
+            logoutRemote().then(() => navigate("/adminbp/login", { replace: true }));
+          }}
+        >
+          Đăng xuất
+        </button>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="adminbp-shell adminbp-shell-v2">
+      <aside className="adminbp-sidebar">{sidebar}</aside>
+      {mobileOpen ? (
+        <div className="adminbp-drawer">
+          <button type="button" className="adminbp-drawer-mask" aria-label="Đóng menu" onClick={() => setMobileOpen(false)} />
+          <aside className="adminbp-sidebar is-drawer">{sidebar}</aside>
+        </div>
+      ) : null}
       <div className="adminbp-body">
         <header className="adminbp-topbar">
-          <p className="adminbp-hello">
-            <span className="adminbp-hello-ico" aria-hidden />
-            Xin chào, <strong>admin</strong> !
-          </p>
-          <div className="adminbp-topbar-actions">
-            <a className="adminbp-ico-btn" href="mailto:admin@xaydungtrungnguyen.com" title="Hộp thư">
-              <IconMail />
-              <span>0</span>
-            </a>
-            <a className="adminbp-ico-btn" href="tel:0909123456" title="Cấu hình điện thoại">
-              <IconPhone />
-            </a>
-            <a href="/" target="_blank" rel="noreferrer">
-              Truy cập website
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                logoutRemote().then(() => navigate("/adminbp/login", { replace: true }));
-              }}
-            >
-              Đăng xuất
+          <div className="adminbp-topbar-left">
+            <button type="button" className="adminbp-menu-btn" aria-label="Mở menu" onClick={() => setMobileOpen(true)}>
+              ☰
             </button>
+            <p className="adminbp-crumb">
+              <span>CMS</span>
+              <i>/</i>
+              <strong>{pageTitle}</strong>
+            </p>
+          </div>
+          <div className="adminbp-topbar-actions">
+            <a className="adminbp-view-site" href="/" target="_blank" rel="noreferrer">
+              <IconGlobe />
+              Xem website
+            </a>
+            <div className="adminbp-userpill">
+              <span>A</span>
+              <div>
+                <strong>admin</strong>
+                <small>Quản trị viên</small>
+              </div>
+            </div>
           </div>
         </header>
         <main className="adminbp-main">
           <Outlet />
         </main>
-        <footer className="adminbp-footer">
-          <strong>Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn</strong>
-          <p>Administrator · Xây Dựng Trung Nguyễn</p>
-        </footer>
       </div>
     </div>
   );

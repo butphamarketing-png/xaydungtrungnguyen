@@ -46,7 +46,7 @@ export default function BookingPopup() {
         <button type="button" className="booking-popup-close" onClick={close} aria-label="Đóng">
           ×
         </button>
-        <img className="booking-popup-photo" src={home.bookingImage || "/villas/neo-05.jpg"} alt="Biệt thự tân cổ điển Xây Dựng Trung Nguyễn" />
+        <img className="booking-popup-photo" src={home.bookingImage || "/cong-trinh/tn-144.jpg"} alt="Công trình Xây Dựng Trung Nguyễn" />
         <BookingForm titleId={titleId} />
       </div>
     </div>

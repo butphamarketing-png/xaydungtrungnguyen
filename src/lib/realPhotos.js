@@ -1,7 +1,11 @@
-export const REAL_PHOTOS = Array.from({ length: 36 }, (_, i) => `/cong-trinh/tn-${String(i + 1).padStart(2, "0")}.jpg`);
-export const MAIN_PHOTOS = REAL_PHOTOS.slice(0, 10);
+import { FEATURED_PHOTOS, SITE_PHOTOS } from "./sitePhotos.js";
 
-const KEEP = /^\/(cong-trinh\/tn-|home\/y-tuong-hoan-thien|logo|zalo|loader-|favicon|icon)|^\/[^?]*\.svg(\?|$)|^data:|^blob:/i;
+export const REAL_PHOTOS = SITE_PHOTOS.map((item) => item.src);
+export const MAIN_PHOTOS = FEATURED_PHOTOS.map((item) => item.src);
+
+const KEEP =
+  /^\/(cong-trinh\/tn-|home\/|hero\/|news\/|services\/|interior\/|media\/|videos\/|logo|zalo|loader-|favicon|icon)|^\/[^?]*\.svg(\?|$)|^data:|^blob:|supabase\.co|r2\.dev|cloudflarestorage/i;
+const LEGACY = /vietdungphat|weserv\.nl|\/studio\/\d+\.jpg|\/villas\//i;
 const MAIN_PATHS = new Set(["/", "/gioi-thieu", "/dich-vu", "/bao-gia", "/lien-he"]);
 
 function poolForPath(path = "") {
@@ -16,6 +20,7 @@ function hashPick(pool, key) {
 
 export function realPhoto(src = "", pool = REAL_PHOTOS, path = "") {
   if (!src || KEEP.test(src)) return src;
+  if (!LEGACY.test(src)) return src;
   return hashPick(pool, `${path}|${src}`);
 }
 
@@ -25,8 +30,10 @@ function fixImg(img) {
   const src = img.getAttribute("src") || "";
   if (!src || KEEP.test(src)) return;
   const idx = [...document.querySelectorAll("img")].indexOf(img);
+  const next = realPhoto(src, poolForPath(path), `${path}|${idx}`);
+  if (!next || next === src) return;
   img.removeAttribute("srcset");
-  img.setAttribute("src", realPhoto(src, poolForPath(path), `${path}|${idx}`));
+  img.setAttribute("src", next);
 }
 
 export function installRealPhotoGuard() {

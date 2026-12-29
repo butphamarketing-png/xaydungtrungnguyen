@@ -3,15 +3,15 @@ import { useCms } from "../lib/cms.js";
 import SmartImg from "./SmartImg.jsx";
 
 export default function PriceBoard() {
-  const { pricePacks } = useCms();
+  const { pricePacks, priceBoard } = useCms();
   return (
     <section className="pad price-board" id="bao-gia">
       <div className="price-head">
-        <p className="price-kicker">Báo giá xây dựng</p>
+        <p className="price-kicker">{priceBoard.kicker}</p>
         <h2>
-          Bảng báo giá – Xây dựng Trung Nguyễn
+          {priceBoard.title}
         </h2>
-        <p className="price-lead">Chi phí minh bạch – Giải pháp phù hợp cho mọi công trình</p>
+        <p className="price-lead">{priceBoard.lead}</p>
       </div>
 
       <div className="price-cards">
@@ -32,7 +32,7 @@ export default function PriceBoard() {
               ))}
             </ul>
             <Link className="btn pill with-arrow price-cta" to="/lien-he">
-              Đăng ký tư vấn ngay
+              {priceBoard.cta || "Đăng ký tư vấn ngay"}
             </Link>
           </article>
         ))}
@@ -45,7 +45,7 @@ export default function PriceBoard() {
           <circle cx="12" cy="8" r="0.9" fill="currentColor" />
         </svg>
         <span>
-          <strong>Lưu ý:</strong> Đơn giá mang tính tham khảo. Chi phí thực tế phụ thuộc diện tích, hiện trạng và vật tư.
+          <strong>Lưu ý:</strong> {priceBoard.note}
         </span>
       </p>
     </section>

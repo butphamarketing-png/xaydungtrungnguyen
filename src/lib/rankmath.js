@@ -74,7 +74,7 @@ function hasToc(html) {
 }
 
 function internalLinks(html) {
-  return (String(html || "").match(/href=["'](\/|https?:\/\/(www\.)?(xaydungtrungnguyen|vietdungphat)\.com)/gi) || []).length;
+  return (String(html || "").match(/href=["'](\/|https?:\/\/(www\.)?(xaydungcaitaotrungnguyen|xaydungtrungnguyen|vietdungphat)\.com)/gi) || []).length;
 }
 
 function externalFollow(html) {
@@ -82,7 +82,7 @@ function externalFollow(html) {
   let m;
   while ((m = re.exec(html || ""))) {
     const href = m[1];
-    if (/(xaydungtrungnguyen|vietdungphat)\.com/i.test(href)) continue;
+    if (/(xaydungcaitaotrungnguyen|xaydungtrungnguyen|vietdungphat)\.com/i.test(href)) continue;
     if (/rel=["'][^"']*nofollow/i.test(m[0])) continue;
     return true;
   }
@@ -120,7 +120,7 @@ export function analyzeRankMath(draft) {
   const slugKw = kw.replace(/\s+/g, "-");
   const firstChunk = words < 300 ? text : text.slice(0, Math.max(1, Math.floor(text.length * 0.1)));
   const density = words ? (countPhrase(text, primary) / words) * 100 : 0;
-  const fullUrl = `https://xaydungtrungnguyen.com/${slug}`;
+  const fullUrl = `https://xaydungcaitaotrungnguyen.com/${slug}`;
   const media = mediaCount(html, Boolean(draft.image));
   const alts = imgAlts(html, draft.imageAlt);
   const heads = headingText(html);

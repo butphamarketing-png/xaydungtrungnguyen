@@ -4,4 +4,4 @@ Disallow: /adminbp
 Disallow: /adminbp/
 Disallow: /api/
 
-Sitemap: https://xaydungtrungnguyen.com/sitemap.xml
+Sitemap: https://xaydungcaitaotrungnguyen.com/sitemap.xml

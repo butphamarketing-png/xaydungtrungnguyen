@@ -4,7 +4,7 @@ import { useCms } from "../lib/cms.js";
 const fmt = (n) =>
   new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(n);
 
-const UNITS = {
+const FALLBACK_UNITS = {
   tho: { tb: 3650000, kha: 3950000, plus: 4350000 },
   tron: { tb: 5550000, kha: 5950000, plus: 6950000 },
 };
@@ -16,7 +16,8 @@ const HOUSE = { pho: 1, bietthu: 1.08, cap4: 0.9 };
 const ALLEY = { wide: 1, mid: 1.05, narrow: 1.1 };
 
 export default function BuildCalc() {
-  const { site } = useCms();
+  const { site, calc } = useCms();
+  const UNITS = calc?.units || FALLBACK_UNITS;
   const [house, setHouse] = useState("pho");
   const [service, setService] = useState("tron");
   const [level, setLevel] = useState("kha");
@@ -53,13 +54,13 @@ export default function BuildCalc() {
     const gardenArea = (Number(garden) || 0) * 0.5;
     const area = floorArea + mezzArea + tumArea + deckArea + balconyArea + mongArea + hamArea + maiArea + gardenArea;
 
-    let unit = UNITS[service][level];
+    let unit = Number(UNITS[service]?.[level]) || FALLBACK_UNITS[service][level];
     unit *= HOUSE[house];
     unit *= ALLEY[alley];
     if (Number(front) === 2) unit *= 1.04;
 
     return { area, unit, total: area * unit };
-  }, [house, service, level, front, width, length, floors, alley, mezz, tum, roofDeck, balcony, foundation, basement, roof, garden]);
+  }, [house, service, level, front, width, length, floors, alley, mezz, tum, roofDeck, balcony, foundation, basement, roof, garden, UNITS]);
 
   function onSubmit(e) {
     e.preventDefault();
@@ -71,12 +72,10 @@ export default function BuildCalc() {
   return (
     <section className="pad calc-block" id="tinh-gia">
       <div className="calc-head">
-        <p className="calc-kicker">Tính giá xây dựng</p>
-        <h2>Công cụ tính diện tích và chi phí xây dựng</h2>
+        <p className="calc-kicker">{calc.kicker}</p>
+        <h2>{calc.title}</h2>
         <p className="calc-note">
-          Quý khách vui lòng nhập đầy đủ thông tin bên dưới; hạng mục không có thì để trống. Nhập kích thước mặt sàn (không
-          phải diện tích đất). Đơn giá phụ thuộc diện tích, quy mô, điều kiện thi công và chủng loại vật liệu. Kết quả chỉ
-          mang tính tham khảo — để tư vấn chính xác vui lòng gọi{" "}
+          {calc.note}{" "}
           <a href={`tel:${tel}`}>{site.phone}</a>.
         </p>
       </div>

@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCms } from "../lib/cms.js";
 import { isWorkshopProduct } from "../lib/studio.js";
-import { SITE_PHOTOS } from "../lib/sitePhotos.js";
 import { KEYWORD_GROUPS } from "../data/keywords.js";
 import PageHero from "../components/PageHero.jsx";
 import BookingCta from "../components/BookingCta.jsx";
 import SmartImg from "../components/SmartImg.jsx";
+import VideoGallery from "../components/VideoGallery.jsx";
 
 export default function ListPage({ kind }) {
   const cms = useCms();
@@ -35,15 +35,18 @@ export default function ListPage({ kind }) {
       </PageHero>
       <div className="page-body">
         {projects ? (
-          <div className="project-grid" style={{ marginBottom: "2.5rem" }}>
-            {SITE_PHOTOS.map((p, idx) => (
-              <div key={p.src} className="project-card">
-                <SmartImg src={p.src} alt={p.title} />
-                <span className="num">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="name">{p.title}</span>
-              </div>
-            ))}
-          </div>
+          <>
+            <VideoGallery />
+            <div className="project-grid" style={{ marginBottom: "2.5rem" }}>
+              {(cms.album || cms.showcase || []).map((p, idx) => (
+                <div key={p.src} className="project-card">
+                  <SmartImg src={p.src} alt={p.title} />
+                  <span className="num">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="name">{p.title}</span>
+                </div>
+              ))}
+            </div>
+          </>
         ) : null}
         {kind === "news" ? (
           <div className="news-filters" role="tablist" aria-label="Lọc tin tức">

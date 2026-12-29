@@ -12,6 +12,19 @@ import {
   withServicePhotos,
   withPricePhotos,
 } from "./content.js";
+import {
+  defaultCalc,
+  defaultChat,
+  defaultConsult,
+  defaultFaqBlock,
+  defaultFaqs,
+  defaultKeywordPage,
+  defaultLobanGuide,
+  defaultNav,
+  defaultPriceBoard,
+  defaultAlbum,
+  defaultShowcase,
+} from "./cms-defaults.js";
 
 const STORAGE = "tn-cms-v1";
 const AUTH = "tn-adminbp-auth";
@@ -19,7 +32,7 @@ const ACCOUNT = "tn-adminbp-account";
 
 const KINDS = ["projects", "products", "services", "news", "extras"];
 
-export const defaultAccount = { email: "admin@xaydungtrungnguyen.com", password: "trungnguyen" };
+export const defaultAccount = { email: "admin@xaydungcaitaotrungnguyen.com", password: "xaydungcaitaotrungnguyen.com" };
 
 export const defaultHome = {
   kicker: "Uy tín – Chất lượng – Tận tâm",
@@ -27,34 +40,61 @@ export const defaultHome = {
   title2: "Sửa chữa và cải tạo",
   cta1: "Đặt lịch khảo sát",
   cta2: "Xem mẫu nhà",
-  video: "/hero.mp4?v=client",
-  poster: "/villas/neo-02.jpg",
-  servicesKicker: "Dịch vụ",
-  servicesTitle: "Xây dựng, sửa chữa, cải tạo nhà",
-  servicesLead:
-    "Xây Dựng Trung Nguyễn nhận xây nhà trọn gói, sửa chữa, cải tạo – nâng cấp, thi công nhà phố, biệt thự và hoàn thiện công trình dân dụng tại TP.HCM.",
-  servicesCta: "Xem toàn bộ dịch vụ",
+  video: "/hero/gioi-thieu.mp4",
+  poster: "/hero-poster.jpg",
+  servicesKicker: "Dịch vụ của chúng tôi",
+  servicesTitle: "Giải pháp xây dựng toàn diện",
+  servicesLead: "Cung cấp các dịch vụ thiết kế, thi công và sửa chữa nhà ở với chất lượng, tiến độ và chi phí tối ưu.",
+  servicesCta: "Xem chi tiết",
+  serviceCards: [
+    {
+      title: "Thiết kế kiến trúc",
+      desc: "Tư vấn, thiết kế kiến trúc và công năng phù hợp với nhu cầu và ngân sách.",
+      image: "/cong-trinh/tn-49.jpg",
+      href: "/dich-vu",
+    },
+    {
+      title: "Thi công xây dựng",
+      desc: "Thi công xây nhà phần thô, hoàn thiện và trọn gói, đảm bảo chất lượng và tiến độ.",
+      image: "/cong-trinh/tn-137.jpg",
+      href: "/xay-dung-nha-tron-goi-tai-ho-chi-minh",
+    },
+    {
+      title: "Sửa chữa – Cải tạo nhà",
+      desc: "Nâng cấp, sửa chữa và cải tạo không gian sống tiện nghi, thẩm mỹ và bền vững.",
+      image: "/cong-trinh/tn-175.jpg",
+      href: "/bao-gia-sua-chu-nha-tron-goi-2025",
+    },
+  ],
   projectsKicker: "Công trình tiêu biểu",
   projectsTitle: "Các công trình đã thi công",
   projectsLead: "Những dự án thực tế khẳng định năng lực và uy tín của Trung Nguyễn",
   productsKicker: "Sản phẩm",
   productsTitle: "Nội thất và combo từ xưởng",
   aboutKicker: "Về chúng tôi",
-  aboutTitle: "Uy tín – Chất lượng\n– Tận tâm",
+  aboutTitle: "Xây Dựng Trung Nguyễn",
   aboutLead:
-    "Xây Dựng Trung Nguyễn là thương hiệu của Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn, văn phòng tại 27/5 An Bình, phường Dĩ An, TP.HCM. Đội thi công trực tiếp, đồng hành từ khảo sát đến bàn giao.",
-  aboutImages: ["/villas/neo-02.jpg", "/villas/neo-06.jpg", "/villas/neo-11.jpg"],
+    "Trung Nguyễn là đơn vị chuyên thiết kế, thi công xây dựng và sửa chữa nhà ở dân dụng tại TP.HCM và khu vực lân cận. Với đội ngũ kỹ sư, kiến trúc sư giàu kinh nghiệm, chúng tôi mang đến những công trình bền vững, thẩm mỹ và tối ưu chi phí cho khách hàng.",
+  aboutPoints: [
+    "Thi công đúng tiến độ, đúng cam kết",
+    "Vật liệu chất lượng, nguồn gốc rõ ràng",
+    "Bảo hành công trình, đồng hành lâu dài",
+  ],
+  aboutCta: "Xem chi tiết",
+  aboutImages: ["/cong-trinh/tn-73.jpg", "/cong-trinh/tn-39.jpg", "/cong-trinh/tn-10.jpg"],
   newsKicker: "Tin tức",
   newsTitle: "Góc chia sẻ",
+  newsLead: "Cập nhật kinh nghiệm xây nhà, thiết kế, thi công và các giải pháp cải tạo không gian sống.",
+  newsCta: "Tất cả bài viết",
   reviewsKicker: "Đánh giá",
   reviewsTitle: "Khách hàng nói gì về chúng tôi",
-  bookingImage: "/villas/neo-05.jpg",
+  bookingImage: "/cong-trinh/tn-144.jpg",
   bookingKicker: "Đặt lịch hẹn",
   bookingTitle: "Tư vấn giải pháp\nnhà ở lý tưởng",
   bookingLead:
     "Đội ngũ kiến trúc sư của Xây Dựng Trung Nguyễn sẵn sàng lắng nghe và đồng hành cùng bạn từ ý tưởng đến hiện thực.",
   bookingPoints: ["Tư vấn tận tâm", "Giải pháp tối ưu", "Đồng hành dài lâu"],
-  footerBlurb: "Xây nhà trọn gói, sửa chữa và cải tạo nhà tại TP.HCM. Fanpage: Xây Dựng Trung Nguyễn – Xây Dựng & Cải Tạo Nhà Trọn Gói.",
+  footerBlurb: "Xây nhà trọn gói, sửa chữa và cải tạo nhà tại TP.HCM. Uy tín – Chất lượng – Tận tâm.",
 };
 
 export const defaultStats = [
@@ -69,7 +109,7 @@ export const defaultPages = {
     kicker: "Giới thiệu",
     title: "Xây dựng và cải tạo\nnhà trọn gói",
     lead: "Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn — 27/5 An Bình, phường Dĩ An, TP.HCM. Uy tín – Chất lượng – Tận tâm.",
-    image: "/villas/neo-02.jpg",
+    image: "/cong-trinh/tn-73.jpg",
   },
   services: {
     kicker: "Dịch vụ",
@@ -91,6 +131,12 @@ export const defaultPages = {
     title: "Thước Lỗ Ban online",
     lead: "Tra kích thước tốt — xấu theo ba loại thước phổ biến: 52.2cm cho khoảng thông thủy, 42.9cm cho khối xây dựng và 38.8cm cho đồ nội thất, bàn thờ. Kết quả mang tính tham khảo phong thủy dân gian.",
   },
+  faq: {
+    kicker: "Hỏi đáp",
+    title: "Hỏi đáp xây nhà",
+    lead: "Giải đáp nhanh về giá xây nhà, khảo sát, khu vực thi công và cách liên hệ Xây Dựng Trung Nguyễn.",
+  },
+  keywords: { ...defaultKeywordPage },
 };
 
 const emptyOverlay = () => ({
@@ -103,6 +149,15 @@ const emptyOverlay = () => ({
   reviews: null,
   pricePacks: null,
   studio: null,
+  nav: null,
+  faqs: null,
+  showcase: null,
+  priceBoard: {},
+  consult: {},
+  calc: {},
+  chat: {},
+  faqBlock: {},
+  lobanGuide: {},
   posts: { overrides: {}, deleted: [], added: { projects: [], products: [], services: [], news: [], extras: [] } },
   bookings: [],
   media: [],
@@ -156,6 +211,7 @@ async function persistRemote() {
     body: JSON.stringify(overlay),
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 503) return;
   if (!res.ok || data.ok === false) {
     throw new Error(data.error || `CMS save HTTP ${res.status}`);
   }
@@ -181,7 +237,7 @@ export async function hydrateCms() {
   try {
     const res = await fetch(`/api/cms?t=${Date.now()}`, { credentials: "include", cache: "no-store" });
     const data = await res.json();
-    if (res.ok && data.ok && data.data && typeof data.data === "object") {
+    if (res.ok && data.ok && data.data && typeof data.data === "object" && Object.keys(data.data).length) {
       overlay = { ...emptyOverlay(), ...data.data };
       overlay.bookings = (overlay.bookings || []).filter((b) => b && (b.name || b.phone));
       persistLocal();
@@ -210,6 +266,14 @@ if (typeof window !== "undefined") {
     } catch {
       /* ignore broken cache */
     }
+  });
+}
+
+function isLegacyShowcase(list) {
+  if (!list?.length) return true;
+  return list.every((item) => {
+    const match = String(item?.src || "").match(/\/cong-trinh\/tn-(\d+)\.jpg$/);
+    return match && Number(match[1]) <= 36;
   });
 }
 
@@ -294,8 +358,11 @@ export function getCms() {
   const logo = String(site.logo || "");
   if (!logo || /upload\/hinhanh\/logo/i.test(logo) || /logo-3495/i.test(logo)) site.logo = "/logo.png";
   const aboutImage = String(site.aboutImage || "");
-  if (!aboutImage || /upload\/hinhanh\/about/i.test(aboutImage) || /about-8486/i.test(aboutImage)) {
-    site.aboutImage = "/villas/neo-10.jpg";
+  if (!aboutImage || /upload\/hinhanh\/about/i.test(aboutImage) || /about-8486/i.test(aboutImage) || /\/villas\//.test(aboutImage)) {
+    site.aboutImage = "/cong-trinh/tn-73.jpg";
+  }
+  if (!site.footerImage || /\/cong-trinh\/tn-03\.jpg/.test(String(site.footerImage))) {
+    site.footerImage = "/cong-trinh/tn-73.jpg";
   }
   const projects = withHouseCovers(mergePosts("projects"));
   const products = withProductCovers(mergePosts("products"));
@@ -304,15 +371,25 @@ export function getCms() {
   const extras = mergePosts("extras");
   const listsMeta = overlay.listsMeta || {};
   const home = { ...defaultHome, ...(overlay.home || {}) };
+  if (!home.serviceCards?.length) home.serviceCards = defaultHome.serviceCards;
+  if (!home.aboutPoints?.length) home.aboutPoints = defaultHome.aboutPoints;
+  if (!home.aboutImages?.length) home.aboutImages = defaultHome.aboutImages;
+  if (!home.video || /\/hero\.mp4/i.test(String(home.video))) home.video = defaultHome.video;
   if (/kiến tạo không gian/i.test(String(home.title1 || ""))) {
     home.title1 = defaultHome.title1;
     home.title2 = defaultHome.title2;
     if (!home.kicker || /thiết kế · xây dựng/i.test(String(home.kicker))) home.kicker = defaultHome.kicker;
   }
-  if ((home.aboutImages || []).some((src) => /\/studio\//.test(String(src)))) {
+  if ((home.aboutImages || []).some((src) => /\/studio\/|\/villas\//.test(String(src)))) {
     home.aboutImages = defaultHome.aboutImages;
   }
-  if (/\/studio\//.test(String(home.bookingImage || ""))) home.bookingImage = defaultHome.bookingImage;
+  const oldAbout = ["/cong-trinh/tn-07.jpg", "/cong-trinh/tn-10.jpg", "/cong-trinh/tn-02.jpg"].join("|");
+  if ((home.aboutImages || []).join("|") === oldAbout) home.aboutImages = defaultHome.aboutImages;
+  const oldCards = (home.serviceCards || []).map((item) => item.image).join("|");
+  if (oldCards === "/cong-trinh/tn-08.jpg|/cong-trinh/tn-09.jpg|/cong-trinh/tn-01.jpg") {
+    home.serviceCards = defaultHome.serviceCards;
+  }
+  if (/\/studio\/|\/villas\/neo-05/.test(String(home.bookingImage || ""))) home.bookingImage = defaultHome.bookingImage;
   const studioList = overlay.studio || [];
   const studioSeen = new Set();
   const studio = [];
@@ -336,11 +413,20 @@ export function getCms() {
     home,
     stats: overlay.stats || defaultStats,
     pages: {
-      about: { ...defaultPages.about, ...(overlay.pages?.about || {}) },
+      about: {
+        ...defaultPages.about,
+        ...(overlay.pages?.about || {}),
+        image:
+          !overlay.pages?.about?.image || /\/villas\/|\/studio\//.test(String(overlay.pages.about.image))
+            ? defaultPages.about.image
+            : overlay.pages.about.image,
+      },
       services: { ...defaultPages.services, ...(overlay.pages?.services || {}) },
       pricing: { ...defaultPages.pricing, ...(overlay.pages?.pricing || {}) },
       contact: { ...defaultPages.contact, ...(overlay.pages?.contact || {}) },
       loban: { ...defaultPages.loban, ...(overlay.pages?.loban || {}) },
+      faq: { ...defaultPages.faq, ...(overlay.pages?.faq || {}) },
+      keywords: { ...defaultPages.keywords, ...(overlay.pages?.keywords || {}) },
     },
     lists: {
       projects: { ...defaultLists.projects, ...(listsMeta.projects || {}), items: projects },
@@ -350,6 +436,36 @@ export function getCms() {
     },
     bookings: (overlay.bookings || []).filter((b) => b && (b.name || b.phone)),
     media: overlay.media || [],
+    nav: overlay.nav?.length ? overlay.nav : defaultNav,
+    faqs: overlay.faqs?.length ? overlay.faqs : defaultFaqs,
+    showcase: isLegacyShowcase(overlay.showcase) ? defaultShowcase : overlay.showcase,
+    album: defaultAlbum,
+    priceBoard: { ...defaultPriceBoard, ...(overlay.priceBoard || {}) },
+    consult: {
+      ...defaultConsult,
+      ...(overlay.consult || {}),
+      image:
+        !overlay.consult?.image || /\/home\/y-tuong-hoan-thien|\/villas\/|\/studio\//.test(String(overlay.consult.image))
+          ? defaultConsult.image
+          : overlay.consult.image,
+      needs: overlay.consult?.needs?.length ? overlay.consult.needs : defaultConsult.needs,
+      slots: overlay.consult?.slots?.length ? overlay.consult.slots : defaultConsult.slots,
+    },
+    calc: {
+      ...defaultCalc,
+      ...(overlay.calc || {}),
+      units: {
+        tho: { ...defaultCalc.units.tho, ...(overlay.calc?.units?.tho || {}) },
+        tron: { ...defaultCalc.units.tron, ...(overlay.calc?.units?.tron || {}) },
+      },
+    },
+    chat: { ...defaultChat, ...(overlay.chat || {}) },
+    faqBlock: { ...defaultFaqBlock, ...(overlay.faqBlock || {}) },
+    lobanGuide: {
+      ...defaultLobanGuide,
+      ...(overlay.lobanGuide || {}),
+      items: overlay.lobanGuide?.items?.length ? overlay.lobanGuide.items : defaultLobanGuide.items,
+    },
     counts: {
       projects: projects.length,
       products: products.length,
@@ -370,6 +486,20 @@ export function patchCms(partial) {
     home: partial.home ? { ...(overlay.home || {}), ...partial.home } : overlay.home,
     pages: partial.pages ? { ...(overlay.pages || {}), ...partial.pages } : overlay.pages,
     listsMeta: partial.listsMeta ? { ...(overlay.listsMeta || {}), ...partial.listsMeta } : overlay.listsMeta,
+    priceBoard: partial.priceBoard ? { ...(overlay.priceBoard || {}), ...partial.priceBoard } : overlay.priceBoard,
+    consult: partial.consult ? { ...(overlay.consult || {}), ...partial.consult } : overlay.consult,
+    calc: partial.calc
+      ? {
+          ...(overlay.calc || {}),
+          ...partial.calc,
+          units: partial.calc.units
+            ? { ...(overlay.calc?.units || {}), ...partial.calc.units }
+            : overlay.calc?.units,
+        }
+      : overlay.calc,
+    chat: partial.chat ? { ...(overlay.chat || {}), ...partial.chat } : overlay.chat,
+    faqBlock: partial.faqBlock ? { ...(overlay.faqBlock || {}), ...partial.faqBlock } : overlay.faqBlock,
+    lobanGuide: partial.lobanGuide ? { ...(overlay.lobanGuide || {}), ...partial.lobanGuide } : overlay.lobanGuide,
     posts: partial.posts ? { ...emptyOverlay().posts, ...(overlay.posts || {}), ...partial.posts } : overlay.posts,
   };
   persist();
@@ -503,6 +633,12 @@ function subscribe(fn) {
 
 export function useCms() {
   return useSyncExternalStore(subscribe, getCms, getCms);
+}
+
+export function sitePhones(site = {}) {
+  const phone = String(site.phone || "").trim();
+  const phone2 = String(site.phone2 || "").trim();
+  return { phone, phone2, tel: phone.replace(/\D/g, ""), tel2: phone2.replace(/\D/g, "") };
 }
 
 export { KINDS };

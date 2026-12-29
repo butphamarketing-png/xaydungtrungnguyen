@@ -98,7 +98,7 @@ export const villaSrcs = studio.map((item) => item.src);
 
 function keepHousePhoto(src = "") {
   const url = String(src);
-  if (url.startsWith("/villas/") || url.startsWith("/interior/") || url.startsWith("/media/")) return true;
+  if (url.startsWith("/villas/") || url.startsWith("/interior/") || url.startsWith("/media/") || url.startsWith("/cong-trinh/") || url.startsWith("/hero/")) return true;
   return /supabase\.co|r2\.dev|cloudflarestorage/i.test(url);
 }
 
@@ -140,8 +140,7 @@ const HOME_WORKSHOP_SLUGS = [
 
 function keepProductPhoto(src = "") {
   const url = String(src);
-  if (url.startsWith("/interior/")) return true;
-  if (url.startsWith("/media/")) return true;
+  if (url.startsWith("/interior/") || url.startsWith("/media/") || url.startsWith("/cong-trinh/")) return true;
   return /supabase\.co|r2\.dev|cloudflarestorage/i.test(url);
 }
 

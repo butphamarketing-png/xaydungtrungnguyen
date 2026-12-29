@@ -1,7 +1,7 @@
 import { findKeyword, keywordNewsPath } from "../data/keywords.js";
 import { SITE_FAQS } from "./faq.js";
 
-export const SITE_URL = "https://xaydungtrungnguyen.com";
+export const SITE_URL = "https://xaydungcaitaotrungnguyen.com";
 export const DEFAULT_OG = `${SITE_URL}/villas/villa-mansard-rong.jpg`;
 
 export const PAGE_SEO = {
@@ -229,7 +229,7 @@ export function pageSeoFromCms(pathname, cms) {
       type: "website",
       reviews: path === "/" ? cms.reviews : undefined,
       pricePacks: path === "/bao-gia" ? cms.pricePacks : undefined,
-      faq: path === "/" || path === "/hoi-dap" ? SITE_FAQS : undefined,
+      faq: path === "/" || path === "/hoi-dap" ? cms.faqs || SITE_FAQS : undefined,
       breadcrumbs:
         path === "/"
           ? []
@@ -328,6 +328,7 @@ export function injectSeoIntoHtml(html, { title, description, path, image, type 
     `<meta name="description" content="${esc(description)}" />`,
   );
   const tags = [
+    ["name", "google-site-verification", "cP2rEFkhCEEuWH7fZ9kEEaFsYsQ7ikVulSH_41sV1Jc"],
     ["name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"],
     ["name", "twitter:card", "summary_large_image"],
     ["property", "og:type", type],
@@ -444,6 +445,7 @@ export function applySeo({ title, description, path, image, type = "website", no
   const url = pageUrl(path);
   const img = absolutize(image);
   document.title = title;
+  upsertMeta("name", "google-site-verification", "cP2rEFkhCEEuWH7fZ9kEEaFsYsQ7ikVulSH_41sV1Jc");
   upsertMeta("name", "description", description);
   if (keywords) upsertMeta("name", "keywords", keywords);
   else document.head.querySelector('meta[name="keywords"]')?.remove();

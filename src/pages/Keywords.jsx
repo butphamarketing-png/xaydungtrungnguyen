@@ -1,15 +1,16 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { findKeyword, KEYWORD_GROUPS, keywordNewsPath } from "../data/keywords.js";
+import { useCms } from "../lib/cms.js";
 import PageHero from "../components/PageHero.jsx";
 import BookingCta from "../components/BookingCta.jsx";
 
 export function KeywordHub() {
+  const { pages } = useCms();
+  const page = pages.keywords || {};
   return (
     <article className="page">
-      <PageHero kicker="100 từ khóa" title="Xây nhà, thiết kế, cải tạo — đúng việc Xây Dựng Trung Nguyễn làm">
-        <p>
-          100 bài tin tức theo cụm gia chủ thường tìm: nhà tân cổ điển, xây phần thô, nhà trọn gói, cải tạo và báo giá tại TP.HCM — Thủ Đức, Bình Dương, Đồng Nai.
-        </p>
+      <PageHero kicker={page.kicker} title={page.title}>
+        <p>{page.lead}</p>
       </PageHero>
       <div className="page-body">
         {KEYWORD_GROUPS.map((group) => (

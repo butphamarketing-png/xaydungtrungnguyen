@@ -1,21 +1,25 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { SITE_FAQS, answerQuestion } from "../lib/faq.js";
+import { answerQuestion } from "../lib/faq.js";
+import { sitePhones, useCms } from "../lib/cms.js";
 
 export default function FaqBlock({ compact = false }) {
+  const { faqs, faqBlock, site } = useCms();
+  const items = faqs || [];
+  const phones = sitePhones(site);
   const [open, setOpen] = useState(0);
   const [query, setQuery] = useState("");
   const [asked, setAsked] = useState("");
-  const match = useMemo(() => (asked ? answerQuestion(asked) : null), [asked]);
+  const match = useMemo(() => (asked ? answerQuestion(asked, items) : null), [asked, items]);
 
   const submit = (event) => {
     event.preventDefault();
     const next = query.trim();
     if (!next) return;
     setAsked(next);
-    const found = answerQuestion(next);
+    const found = answerQuestion(next, items);
     if (found) {
-      const idx = SITE_FAQS.findIndex((item) => item.q === found.q);
+      const idx = items.findIndex((item) => item.q === found.q);
       if (idx >= 0) setOpen(idx);
     }
   };
@@ -23,9 +27,9 @@ export default function FaqBlock({ compact = false }) {
   return (
     <section className={`pad faq-block${compact ? " is-compact" : ""}`} id="hoi-dap">
       <div className="faq-head">
-        <p className="faq-kicker">Hỏi đáp</p>
-        <h2>Câu hỏi thường gặp</h2>
-        <p>Gõ câu hỏi về giá, khảo sát, khu vực thi công. Trung Nguyễn trả lời theo thông tin đang công bố trên website.</p>
+        <p className="faq-kicker">{faqBlock.kicker}</p>
+        <h2>{faqBlock.title}</h2>
+        <p>{faqBlock.lead}</p>
       </div>
 
       <form className="faq-ask" onSubmit={submit}>
@@ -54,10 +58,16 @@ export default function FaqBlock({ compact = false }) {
             <>
               <strong>Chưa có câu trả lời sẵn cho câu này</strong>
               <p>
-                Gọi <a href="tel:0767135189">0767 135 189</a> hoặc{" "}
-                <a href="https://zalo.me/0767135189" target="_blank" rel="noreferrer">
-                  nhắn Zalo
-                </a>{" "}
+                Gọi <a href={`tel:${phones.tel}`}>{phones.phone}</a>
+                {site.zalo ? (
+                  <>
+                    {" "}
+                    hoặc{" "}
+                    <a href={site.zalo} target="_blank" rel="noreferrer">
+                      nhắn Zalo
+                    </a>
+                  </>
+                ) : null}{" "}
                 để được tư vấn trực tiếp.
               </p>
             </>
@@ -66,7 +76,7 @@ export default function FaqBlock({ compact = false }) {
       ) : null}
 
       <div className="faq-list">
-        {SITE_FAQS.map((item, index) => {
+        {items.map((item, index) => {
           const on = open === index;
           return (
             <article key={item.q} className={`faq-item${on ? " is-open" : ""}`}>

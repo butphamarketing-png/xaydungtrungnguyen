@@ -1,30 +1,20 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import FloatDock from "./FloatDock.jsx";
 import ChatWidget from "./ChatWidget.jsx";
-import { findPost, kindOf, useCms } from "../lib/cms.js";
+import { findPost, kindOf, sitePhones, useCms } from "../lib/cms.js";
 import { applySeo, pageSeoFromCms } from "../lib/seo.js";
 import { useScrollReveal } from "../lib/useScrollReveal.js";
 import { trackPageView } from "../lib/track.js";
 import { useEffect, useState } from "react";
 
-const links = [
-  { to: "/", label: "Trang chủ" },
-  { to: "/gioi-thieu", label: "Giới thiệu" },
-  { to: "/dich-vu", label: "Dịch vụ", menu: true },
-  { to: "/mau-nha", label: "Công trình" },
-  { to: "/bao-gia", label: "Báo giá" },
-  { to: "/tin-tuc", label: "Tin tức" },
-  { to: "/thuoc-lo-ban", label: "Thước lỗ ban" },
-  { to: "/hoi-dap", label: "Hỏi đáp" },
-  { to: "/lien-he", label: "Liên hệ" },
-];
-
-const MAP_QUERY = "27/5 An Bình, Dĩ An, Bình Dương, Việt Nam";
-
 export default function Layout() {
   const cms = useCms();
-  const { site, home: cmsHome, coreServices } = cms;
-  const tel = String(site.phone || "").replace(/\D/g, "");
+  const { site, home: cmsHome, coreServices, nav } = cms;
+  const links = nav || [];
+  const phones = sitePhones(site);
+  const tel = phones.tel;
+  const mapQuery = site.mapQuery || site.address || "27/5 An Bình, Dĩ An, TP.HCM";
+  const logoMenu = site.logoMenu || "/logo-menu.png";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [navVisible, setNavVisible] = useState(false);
@@ -66,6 +56,7 @@ export default function Layout() {
         home: cmsHome,
         reviews: cms.reviews,
         pricePacks: cms.pricePacks,
+        faqs: cms.faqs,
         findPost: (slug) => findPost(slug, cms),
         kindOf: (slug) => kindOf(slug, cms),
       }),
@@ -95,7 +86,7 @@ export default function Layout() {
         </div>
         <header className="header">
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
-            <img src="/logo-menu.png" alt="" />
+            <img src={logoMenu} alt="" />
             <span className="brand-name">
               <small>Xây dựng</small>
               <strong>Trung Nguyễn</strong>
@@ -130,7 +121,7 @@ export default function Layout() {
           </nav>
           <a
             className="header-map"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}
             target="_blank"
             rel="noreferrer"
             aria-label="Xem bản đồ"
@@ -158,11 +149,11 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="footer">
-        <img className="footer-house" src="/cong-trinh/tn-03.jpg" alt="" loading="lazy" />
+        <img className="footer-house" src={site.footerImage || "/cong-trinh/tn-73.jpg"} alt="" loading="lazy" />
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <img src="/logo-menu.png" alt="" />
+              <img src={logoMenu} alt="" />
               <span>
                 Xây Dựng
                 <br />
@@ -170,7 +161,7 @@ export default function Layout() {
               </span>
             </Link>
             <span className="footer-rule" aria-hidden="true" />
-            <p>Xây nhà trọn gói, sửa chữa và cải tạo nhà tại TP.HCM. Uy tín – Chất lượng – Tận tâm.</p>
+            <p>{cmsHome.footerBlurb}</p>
           </div>
           <div className="footer-col">
             <p className="footer-title">Liên hệ</p>
@@ -187,8 +178,12 @@ export default function Layout() {
                 </span>
                 <strong>
                   <a href={`tel:${tel}`}>{site.phone}</a>
-                  {" – "}
-                  <a href="tel:0977359439">0977 359 439</a>
+                  {phones.phone2 ? (
+                    <>
+                      {" – "}
+                      <a href={`tel:${phones.tel2}`}>{phones.phone2}</a>
+                    </>
+                  ) : null}
                 </strong>
               </li>
               <li>
@@ -222,7 +217,7 @@ export default function Layout() {
               Chat Zalo ngay
             </a>
             <div className="footer-qr">
-              <img src="/zalo-qr.png" alt="Mã QR Zalo Xây Dựng Trung Nguyễn" loading="lazy" />
+              <img src={site.zaloQr || "/zalo-qr.png"} alt="Mã QR Zalo Xây Dựng Trung Nguyễn" loading="lazy" />
               <p>Quét mã QR để liên hệ qua Zalo</p>
             </div>
           </div>
@@ -239,7 +234,7 @@ export default function Layout() {
         <iframe
           className="footer-map"
           title="Bản đồ Xây Dựng Trung Nguyễn"
-          src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen

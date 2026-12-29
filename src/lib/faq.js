@@ -59,13 +59,13 @@ function fold(text = "") {
     .replace(/đ/g, "d");
 }
 
-export function answerQuestion(input = "") {
+export function answerQuestion(input = "", faqs = SITE_FAQS) {
   const raw = String(input || "").trim();
   if (!raw) return null;
   const hay = fold(raw);
   let best = null;
   let score = 0;
-  for (const item of SITE_FAQS) {
+  for (const item of faqs || SITE_FAQS) {
     let hit = 0;
     if (fold(item.q).includes(hay) || hay.includes(fold(item.q))) hit += 4;
     for (const key of item.keys) {

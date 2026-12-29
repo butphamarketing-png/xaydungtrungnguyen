@@ -19,20 +19,25 @@ import { CardList, CazoDropzone, Crumbs, EditToolbar, Field, HtmlEditor, ImageFi
 import SmartImg from "../components/SmartImg.jsx";
 
 const QUICK = [
-  { href: "/adminbp/cai-dat", label: "Cấu hình Website", desc: "Xem chi tiết", tone: "gold" },
-  { href: "/adminbp/tai-khoan", label: "Tài khoản", desc: "Xem chi tiết", tone: "green" },
-  { href: "/adminbp/tai-khoan", label: "Đổi mật khẩu", desc: "Xem chi tiết", tone: "blue" },
-  { href: "/adminbp/dat-lich", label: "Thư liên hệ", desc: "Xem chi tiết", tone: "violet" },
-  { href: "/adminbp/truy-cap", label: "Lượt truy cập", desc: "Khách xem website", tone: "blue" },
+  { href: "/adminbp/tin-tuc", label: "Quản lý bài viết", desc: "Tin tức, dịch vụ, công trình", tone: "violet" },
+  { href: "/adminbp/trang-chu", label: "Hero trang chủ", desc: "Slide, tiêu đề, mô tả", tone: "blue" },
+  { href: "/adminbp/cai-dat", label: "Thiết lập website", desc: "Logo, hotline, địa chỉ", tone: "gold" },
+  { href: "/adminbp/chat", label: "Chat khách", desc: "Trả lời tin nhắn", tone: "green" },
+  { href: "/adminbp/dat-lich", label: "Hộp thư liên hệ", desc: "Form gửi từ website", tone: "violet" },
+  { href: "/adminbp/hoi-dap", label: "FAQ & hỏi đáp", desc: "Câu hỏi thường gặp", tone: "blue" },
 ];
 
 const LINKS = [
-  { href: "/adminbp/trang-chu", label: "Trang chủ", desc: "Hero, intro, thống kê" },
+  { href: "/adminbp/trang-chu", label: "Trang chủ", desc: "Hero, giới thiệu, dịch vụ, tin tức" },
+  { href: "/adminbp/menu", label: "Menu", desc: "Header và footer" },
   { href: "/adminbp/mau-nha", label: "Mẫu nhà", desc: "Công trình / bài viết" },
+  { href: "/adminbp/cong-trinh", label: "Ảnh công trình", desc: "Album trang chủ" },
   { href: "/adminbp/san-pham", label: "Sản phẩm", desc: "Nội thất xưởng" },
   { href: "/adminbp/bao-gia", label: "Báo giá", desc: "Gói thi công" },
+  { href: "/adminbp/khoi", label: "Khối website", desc: "Tính giá, tư vấn, chat" },
   { href: "/adminbp/dich-vu", label: "Dịch vụ", desc: "Nhóm dịch vụ + bài viết" },
   { href: "/adminbp/tin-tuc", label: "Tin tức", desc: "Bài viết SEO" },
+  { href: "/adminbp/hoi-dap", label: "Hỏi đáp", desc: "FAQ và chat" },
   { href: "/adminbp/trang", label: "Trang nội dung", desc: "Giới thiệu, liên hệ" },
   { href: "/adminbp/thu-vien", label: "Thư viện", desc: "Album studio" },
   { href: "/adminbp/kho-anh", label: "Kho ảnh", desc: "Supabase Storage" },
@@ -172,6 +177,7 @@ export function Dashboard() {
   return (
     <div className="adminbp-dash">
       <h1>Bảng điều khiển</h1>
+      <p>Tổng quan nhanh về nội dung website và các khu vực cần cập nhật.</p>
       <nav className="adminbp-quick">
         {QUICK.map((item) => (
             <Link key={`${item.href}-${item.label}`} className={`adminbp-quick-card is-${item.tone}`} to={item.href}>
@@ -223,7 +229,7 @@ export function Dashboard() {
             const blob = new Blob([exportCms()], { type: "application/json" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
-            a.download = "vietdungphat-cms.json";
+            a.download = "trung-nguyen-cms.json";
             a.click();
           }}
         >
@@ -299,6 +305,7 @@ export function SettingsEditor() {
           <Field label="Tagline" value={site.tagline} onChange={(v) => set("tagline", v)} span2 />
           <Field label="Hotline" value={site.hotline} onChange={(v) => set("hotline", v)} />
           <Field label="Điện thoại" value={site.phone} onChange={(v) => set("phone", v)} />
+          <Field label="Điện thoại 2" value={site.phone2} onChange={(v) => set("phone2", v)} />
           <Field label="Email" value={site.email} onChange={(v) => set("email", v)} />
           <Field label="Zalo" value={site.zalo} onChange={(v) => set("zalo", v)} />
           <Field label="Facebook" value={site.facebook} onChange={(v) => set("facebook", v)} />
@@ -310,7 +317,11 @@ export function SettingsEditor() {
           <Field label="Xưởng" value={site.workshop} onChange={(v) => set("workshop", v)} span2 />
           <Field label="Map lat" value={String(map.lat || "")} onChange={(v) => set("map", { ...map, lat: Number(v) || v })} />
           <Field label="Map lng" value={String(map.lng || "")} onChange={(v) => set("map", { ...map, lng: Number(v) || v })} />
+          <Field label="Từ khóa bản đồ" value={site.mapQuery} onChange={(v) => set("mapQuery", v)} span2 />
           <ImageField label="Logo" value={site.logo} onChange={(v) => set("logo", v)} />
+          <ImageField label="Logo menu" value={site.logoMenu} onChange={(v) => set("logoMenu", v)} />
+          <ImageField label="QR Zalo" value={site.zaloQr} onChange={(v) => set("zaloQr", v)} />
+          <ImageField label="Ảnh footer" value={site.footerImage} onChange={(v) => set("footerImage", v)} />
           <ImageField label="Ảnh giới thiệu" value={site.aboutImage} onChange={(v) => set("aboutImage", v)} />
           <Field label="HTML giới thiệu gốc" value={site.aboutHtml} onChange={(v) => set("aboutHtml", v)} multiline rows={10} span2 />
         </div>
@@ -347,7 +358,7 @@ export function HomeEditor() {
     <>
       <div className="adminbp-page-head">
         <h1>Trang chủ</h1>
-        <p>Video hero, khối dịch vụ, giới thiệu và thống kê.</p>
+        <p>Video hero, giới thiệu, dịch vụ, công trình, tin tức và thống kê đang hiện trên trang chủ.</p>
       </div>
       <div className="adminbp-form">
         <div className="adminbp-grid">
@@ -358,19 +369,67 @@ export function HomeEditor() {
           <ImageField label="Poster video" value={home.poster} onChange={(v) => set("poster", v)} />
           <Field label="Nút CTA 1" value={home.cta1} onChange={(v) => set("cta1", v)} />
           <Field label="Nút CTA 2" value={home.cta2} onChange={(v) => set("cta2", v)} />
-          <Field label="Tiêu đề dịch vụ" value={home.servicesTitle} onChange={(v) => set("servicesTitle", v)} multiline rows={2} />
-          <Field label="Mô tả dịch vụ" value={home.servicesLead} onChange={(v) => set("servicesLead", v)} multiline rows={4} span2 />
-          <Field label="Tiêu đề về chúng tôi" value={home.aboutTitle} onChange={(v) => set("aboutTitle", v)} multiline rows={2} />
+          <Field label="Kicker giới thiệu" value={home.aboutKicker} onChange={(v) => set("aboutKicker", v)} />
+          <Field label="Tiêu đề về chúng tôi" value={home.aboutTitle} onChange={(v) => set("aboutTitle", v)} />
           <Field label="Đoạn giới thiệu" value={home.aboutLead} onChange={(v) => set("aboutLead", v)} multiline rows={5} span2 />
-          <Field label="Ảnh collage (mỗi dòng 1 URL)" value={(home.aboutImages || []).join("\n")} onChange={(v) => set("aboutImages", v.split("\n").map((s) => s.trim()).filter(Boolean))} multiline span2 />
+          <Field label="Nút giới thiệu" value={home.aboutCta} onChange={(v) => set("aboutCta", v)} />
+          <Field
+            label="Điểm giới thiệu (mỗi dòng 1 ý)"
+            value={(home.aboutPoints || []).join("\n")}
+            onChange={(v) => set("aboutPoints", v.split("\n").map((s) => s.trim()).filter(Boolean))}
+            multiline
+            span2
+          />
+          <ImageField label="Ảnh giới thiệu lớn" value={(home.aboutImages || [])[0] || ""} onChange={(v) => set("aboutImages", [v, (home.aboutImages || [])[1] || "", (home.aboutImages || [])[2] || ""])} />
+          <ImageField label="Ảnh giới thiệu 2" value={(home.aboutImages || [])[1] || ""} onChange={(v) => set("aboutImages", [(home.aboutImages || [])[0] || "", v, (home.aboutImages || [])[2] || ""])} />
+          <ImageField label="Ảnh giới thiệu 3" value={(home.aboutImages || [])[2] || ""} onChange={(v) => set("aboutImages", [(home.aboutImages || [])[0] || "", (home.aboutImages || [])[1] || "", v])} />
+          <Field label="Kicker dịch vụ" value={home.servicesKicker} onChange={(v) => set("servicesKicker", v)} />
+          <Field label="Tiêu đề dịch vụ" value={home.servicesTitle} onChange={(v) => set("servicesTitle", v)} />
+          <Field label="Mô tả dịch vụ" value={home.servicesLead} onChange={(v) => set("servicesLead", v)} multiline rows={4} span2 />
+          <Field label="Nút dịch vụ" value={home.servicesCta} onChange={(v) => set("servicesCta", v)} />
+          <Field label="Kicker công trình" value={home.projectsKicker} onChange={(v) => set("projectsKicker", v)} />
+          <Field label="Tiêu đề công trình" value={home.projectsTitle} onChange={(v) => set("projectsTitle", v)} />
+          <Field label="Mô tả công trình" value={home.projectsLead} onChange={(v) => set("projectsLead", v)} multiline span2 />
+          <Field label="Kicker tin tức" value={home.newsKicker} onChange={(v) => set("newsKicker", v)} />
+          <Field label="Tiêu đề tin tức" value={home.newsTitle} onChange={(v) => set("newsTitle", v)} />
+          <Field label="Mô tả tin tức" value={home.newsLead} onChange={(v) => set("newsLead", v)} multiline span2 />
+          <Field label="Nút tin tức" value={home.newsCta} onChange={(v) => set("newsCta", v)} />
           <ImageField label="Ảnh đặt lịch" value={home.bookingImage} onChange={(v) => set("bookingImage", v)} />
+          <Field label="Kicker đặt lịch" value={home.bookingKicker} onChange={(v) => set("bookingKicker", v)} />
           <Field label="Tiêu đề đặt lịch" value={home.bookingTitle} onChange={(v) => set("bookingTitle", v)} multiline rows={2} />
           <Field label="Mô tả đặt lịch" value={home.bookingLead} onChange={(v) => set("bookingLead", v)} multiline rows={3} span2 />
+          <Field
+            label="Điểm đặt lịch (mỗi dòng 1 ý)"
+            value={(home.bookingPoints || []).join("\n")}
+            onChange={(v) => set("bookingPoints", v.split("\n").map((s) => s.trim()).filter(Boolean))}
+            multiline
+            span2
+          />
           <Field label="Footer" value={home.footerBlurb} onChange={(v) => set("footerBlurb", v)} multiline span2 />
         </div>
         <CardList
-          title="3 dịch vụ cốt lõi"
-          onAdd={() => setCore((list) => [...list, { title: "Dịch vụ mới", slug: "dich-vu-moi", href: "/dich-vu", image: "/studio/01.jpg", desc: "" }])}
+          title="Thẻ dịch vụ trang chủ"
+          onAdd={() => set("serviceCards", [...(home.serviceCards || []), { title: "Dịch vụ mới", href: "/dich-vu", image: "/cong-trinh/tn-01.jpg", desc: "" }])}
+        >
+          {(home.serviceCards || []).map((item, i) => (
+            <article key={i} className="adminbp-item">
+              <div className="adminbp-grid">
+                <Field label="Tên" value={item.title} onChange={(v) => set("serviceCards", home.serviceCards.map((x, n) => (n === i ? { ...x, title: v } : x)))} />
+                <Field label="Link" value={item.href} onChange={(v) => set("serviceCards", home.serviceCards.map((x, n) => (n === i ? { ...x, href: v } : x)))} />
+                <ImageField label="Ảnh" value={item.image} onChange={(v) => set("serviceCards", home.serviceCards.map((x, n) => (n === i ? { ...x, image: v } : x)))} />
+                <Field label="Mô tả" value={item.desc} onChange={(v) => set("serviceCards", home.serviceCards.map((x, n) => (n === i ? { ...x, desc: v } : x)))} multiline />
+              </div>
+              <ItemActions
+                onUp={() => set("serviceCards", moveItem(home.serviceCards, i, -1))}
+                onDown={() => set("serviceCards", moveItem(home.serviceCards, i, 1))}
+                onRemove={() => set("serviceCards", home.serviceCards.filter((_, n) => n !== i))}
+              />
+            </article>
+          ))}
+        </CardList>
+        <CardList
+          title="Nhóm dịch vụ trên menu / trang Dịch vụ"
+          onAdd={() => setCore((list) => [...list, { title: "Dịch vụ mới", slug: "dich-vu-moi", href: "/dich-vu", image: "/cong-trinh/tn-01.jpg", desc: "" }])}
         >
           {core.map((item, i) => (
             <article key={i} className="adminbp-item">
@@ -562,7 +621,7 @@ export function PostsEditor({ kind, title, hint }) {
             onChange={(v) => setDraft({ ...draft, lockSlug: !v, slug: !v ? draft.slug : slugify(draft.title) })}
           />
           <p className="adminbp-slug-sample">
-            Đường dẫn mẫu (vi): https://xaydungtrungnguyen.com/{draft.slug || slugify(draft.title)}
+            Đường dẫn mẫu (vi): https://xaydungcaitaotrungnguyen.com/{draft.slug || slugify(draft.title)}
           </p>
           <Field label="Link đường dẫn (vi)" value={draft.slug} onChange={(v) => setDraft({ ...draft, slug: v, lockSlug: true })} />
         </section>
@@ -654,7 +713,7 @@ export function PostsEditor({ kind, title, hint }) {
                 <a href={`/${draft.slug || ""}`} target="_blank" rel="noreferrer">
                   {seoTitle || "Tiêu đề bài viết"}
                 </a>
-                <em>https://xaydungtrungnguyen.com/{draft.slug || ""}</em>
+                <em>https://xaydungcaitaotrungnguyen.com/{draft.slug || ""}</em>
                 <p>{seoDesc || "Mô tả hiển thị trên Google khi bài được index."}</p>
               </article>
             </>
@@ -841,6 +900,8 @@ export function PagesEditor() {
     ["services", "Dịch vụ"],
     ["contact", "Liên hệ"],
     ["loban", "Thước lỗ ban"],
+    ["faq", "Hỏi đáp"],
+    ["keywords", "Từ khóa"],
   ];
   return (
     <>
@@ -853,9 +914,9 @@ export function PagesEditor() {
           <article key={key} className="adminbp-item">
             <h2>{label}</h2>
             <div className="adminbp-grid">
-              <Field label="Kicker" value={pages[key].kicker} onChange={(v) => setPages({ ...pages, [key]: { ...pages[key], kicker: v } })} />
-              <Field label="Tiêu đề" value={pages[key].title} onChange={(v) => setPages({ ...pages, [key]: { ...pages[key], title: v } })} />
-              <Field label="Mô tả" value={pages[key].lead} onChange={(v) => setPages({ ...pages, [key]: { ...pages[key], lead: v } })} multiline span2 />
+              <Field label="Kicker" value={pages[key]?.kicker} onChange={(v) => setPages({ ...pages, [key]: { ...(pages[key] || {}), kicker: v } })} />
+              <Field label="Tiêu đề" value={pages[key]?.title} onChange={(v) => setPages({ ...pages, [key]: { ...(pages[key] || {}), title: v } })} />
+              <Field label="Mô tả" value={pages[key]?.lead} onChange={(v) => setPages({ ...pages, [key]: { ...(pages[key] || {}), lead: v } })} multiline span2 />
               {key === "about" ? (
                 <ImageField label="Ảnh" value={pages.about.image} onChange={(v) => setPages({ ...pages, about: { ...pages.about, image: v } })} />
               ) : null}
@@ -1065,15 +1126,14 @@ export function AccountEditor() {
     <>
       <div className="adminbp-page-head">
         <h1>Tài khoản</h1>
-        <p>Đăng nhập /adminbp dùng biến môi trường trên Vercel.</p>
+        <p>Đăng nhập /adminbp bằng tài khoản quản trị của website.</p>
       </div>
       <div className="adminbp-form">
         <article className="adminbp-item">
           <div className="adminbp-grid">
-            <Field label="Tài khoản" value="admin" onChange={() => {}} />
-            <Field label="Mật khẩu" value="" onChange={() => {}} type="password" />
+            <Field label="Tài khoản" value="admin@xaydungcaitaotrungnguyen.com" onChange={() => {}} />
           </div>
-          <p>Tài khoản đăng nhập: admin. Đổi mật khẩu bằng biến ADMINBP_PASSWORD trên máy local / Vercel.</p>
+          <p>Đăng nhập tại /adminbp bằng email quản trị. Có thể dùng thêm tên admin. Đổi mật khẩu bằng biến ADMINBP_PASSWORD trên máy local hoặc Vercel, rồi khởi động lại server.</p>
         </article>
       </div>
     </>

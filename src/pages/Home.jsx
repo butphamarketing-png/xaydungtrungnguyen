@@ -9,11 +9,19 @@ import StatsBar from "../components/StatsBar.jsx";
 import SmartImg from "../components/SmartImg.jsx";
 import HeroVideo from "../components/HeroVideo.jsx";
 import FaqBlock from "../components/FaqBlock.jsx";
+import VideoGallery from "../components/VideoGallery.jsx";
+
+const ABOUT_ICONS = [
+  <svg key="home" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M4 18V10l8-5 8 5v8H4Z" /><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M9 18v-4h6v4" /></svg>,
+  <svg key="layers" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 16l8 4 8-4" /></svg>,
+  <svg key="shield" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M12 3.2 19 6v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6l7-2.8Z" /></svg>,
+];
 
 export default function Home() {
   const cms = useCms();
-  const { news } = cms;
+  const { news, home } = cms;
   const shareNews = homeNewsCards(news);
+  const aboutImages = home.aboutImages || [];
   return (
     <>
       <HeroVideo />
@@ -21,76 +29,46 @@ export default function Home() {
 
       <section className="pad about-block" id="ve-chung-toi">
         <div className="about-copy">
-          <p className="about-kicker">Về chúng tôi</p>
-          <h2>Xây Dựng Trung Nguyễn</h2>
+          <p className="about-kicker">{home.aboutKicker}</p>
+          <h2>{home.aboutTitle}</h2>
           <span className="about-rule" aria-hidden="true" />
-          <p>
-            Trung Nguyễn là đơn vị chuyên thiết kế, thi công xây dựng và sửa chữa nhà ở dân dụng tại TP.HCM và khu vực lân cận.
-            Với đội ngũ kỹ sư, kiến trúc sư giàu kinh nghiệm, chúng tôi mang đến những công trình bền vững, thẩm mỹ và tối ưu chi phí cho khách hàng.
-          </p>
+          <p>{home.aboutLead}</p>
           <ul className="about-points">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M4 18V10l8-5 8 5v8H4Z" /><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M9 18v-4h6v4" /></svg>
-              Thi công đúng tiến độ, đúng cam kết
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 16l8 4 8-4" /></svg>
-              Vật liệu chất lượng, nguồn gốc rõ ràng
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.7" d="M12 3.2 19 6v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6l7-2.8Z" /></svg>
-              Bảo hành công trình, đồng hành lâu dài
-            </li>
+            {(home.aboutPoints || []).map((point, index) => (
+              <li key={point}>
+                {ABOUT_ICONS[index] || ABOUT_ICONS[0]}
+                {point}
+              </li>
+            ))}
           </ul>
           <Link className="btn pill with-arrow" to="/gioi-thieu">
-            Xem chi tiết
+            {home.aboutCta || "Xem chi tiết"}
           </Link>
         </div>
         <div className="about-photos">
-          <SmartImg className="wide" src="/cong-trinh/tn-07.jpg" alt="Đội thi công Trung Nguyễn xây tường tại công trình" />
+          {aboutImages[0] ? <SmartImg className="wide" src={aboutImages[0]} alt={home.aboutTitle} /> : null}
           <div className="pair">
-            <SmartImg src="/cong-trinh/tn-10.jpg" alt="Đội ngũ Xây Dựng Trung Nguyễn tại công trình" />
-            <SmartImg src="/cong-trinh/tn-02.jpg" alt="Thợ Trung Nguyễn tô trát tường" />
+            {aboutImages[1] ? <SmartImg src={aboutImages[1]} alt={home.aboutTitle} /> : null}
+            {aboutImages[2] ? <SmartImg src={aboutImages[2]} alt={home.aboutTitle} /> : null}
           </div>
         </div>
       </section>
 
       <section className="pad services-block">
         <div className="services-head">
-          <p className="services-kicker">Dịch vụ của chúng tôi</p>
-          <h2>Giải pháp xây dựng toàn diện</h2>
-          <p className="services-lead">
-            Cung cấp các dịch vụ thiết kế, thi công và sửa chữa nhà ở với chất lượng, tiến độ và chi phí tối ưu.
-          </p>
+          <p className="services-kicker">{home.servicesKicker}</p>
+          <h2>{home.servicesTitle}</h2>
+          <p className="services-lead">{home.servicesLead}</p>
         </div>
         <div className="service-cards">
-          {[
-            {
-              title: "Thiết kế kiến trúc",
-              desc: "Tư vấn, thiết kế kiến trúc và công năng phù hợp với nhu cầu và ngân sách.",
-              image: "/cong-trinh/tn-08.jpg",
-              href: "/dich-vu",
-            },
-            {
-              title: "Thi công xây dựng",
-              desc: "Thi công xây nhà phần thô, hoàn thiện và trọn gói, đảm bảo chất lượng và tiến độ.",
-              image: "/cong-trinh/tn-09.jpg",
-              href: "/xay-dung-nha-tron-goi-tai-ho-chi-minh",
-            },
-            {
-              title: "Sửa chữa – Cải tạo nhà",
-              desc: "Nâng cấp, sửa chữa và cải tạo không gian sống tiện nghi, thẩm mỹ và bền vững.",
-              image: "/cong-trinh/tn-01.jpg",
-              href: "/bao-gia-sua-chu-nha-tron-goi-2025",
-            },
-          ].map((s) => (
+          {(home.serviceCards || []).map((s) => (
             <article key={s.title} className="service-card home-service">
               <SmartImg src={s.image} alt={s.title} />
               <div className="service-card-body">
                 <strong>{s.title}</strong>
                 <p>{s.desc}</p>
-                <Link className="service-more" to={s.href}>
-                  Xem chi tiết
+                <Link className="service-more" to={s.href || "/dich-vu"}>
+                  {home.servicesCta || "Xem chi tiết"}
                 </Link>
               </div>
             </article>
@@ -100,6 +78,7 @@ export default function Home() {
 
       <PriceBoard />
       <ProjectShowcase />
+      <VideoGallery compact />
 
       <BuildCalc />
 
@@ -109,11 +88,17 @@ export default function Home() {
 
       <section className="pad journal">
         <div className="journal-head">
-          <p className="journal-kicker">Tin tức</p>
+          <p className="journal-kicker">{home.newsKicker}</p>
           <h2>
-            Góc <span>chia sẻ</span>
+            {String(home.newsTitle || "Góc chia sẻ").includes(" ") ? (
+              <>
+                {String(home.newsTitle).split(" ")[0]} <span>{String(home.newsTitle).split(" ").slice(1).join(" ")}</span>
+              </>
+            ) : (
+              home.newsTitle
+            )}
           </h2>
-          <p>Cập nhật kinh nghiệm xây nhà, thiết kế, thi công và các giải pháp cải tạo không gian sống.</p>
+          <p>{home.newsLead}</p>
         </div>
         <div className="journal-cards">
           {shareNews.map((p) => (
@@ -138,7 +123,7 @@ export default function Home() {
         </div>
         <div className="journal-all">
           <Link className="btn pill with-arrow" to="/tin-tuc">
-            Tất cả bài viết
+            {home.newsCta || "Tất cả bài viết"}
           </Link>
         </div>
       </section>

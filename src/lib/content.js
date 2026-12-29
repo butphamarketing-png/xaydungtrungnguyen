@@ -6,9 +6,14 @@ export const site = {
   ...cmsSite,
   facebook: cmsSite.facebook || "",
   messenger: cmsSite.messenger || "",
+  phone2: cmsSite.phone2 || "0977 359 439",
   logo: "/logo.png",
-  aboutImage: "/villas/neo-10.jpg",
+  logoMenu: "/logo-menu.png",
+  aboutImage: "/cong-trinh/tn-73.jpg",
   profilePdf: "",
+  mapQuery: cmsSite.mapQuery || "27/5 An Bình, Dĩ An, Bình Dương, Việt Nam",
+  zaloQr: "/zalo-qr.png",
+  footerImage: "/cong-trinh/tn-73.jpg",
 };
 
 const all = [...projects, ...products, ...services, ...news, ...extras];
@@ -43,51 +48,62 @@ export const coreServices = [
     title: "Xây nhà trọn gói",
     slug: "xay-nha-tron-goi",
     href: "/xay-dung-nha-tron-goi-tai-ho-chi-minh",
-    image: "/hero/cong-trinh-01.jpg",
+    image: "/cong-trinh/tn-137.jpg",
     desc: "Khảo sát, thi công và bàn giao chìa khóa trao tay cho nhà phố, biệt thự.",
   },
   {
     title: "Sửa chữa nhà",
     slug: "sua-chua-nha",
     href: "/bao-gia-sua-chu-nha-tron-goi-2025",
-    image: "/news/news-cai-tao.jpg",
+    image: "/cong-trinh/tn-175.jpg",
     desc: "Xử lý xuống cấp, chống thấm, sửa điện nước và hoàn thiện hạng mục hư hỏng.",
   },
   {
     title: "Cải tạo, nâng cấp nhà",
     slug: "cai-tao-nang-cap",
     href: "/bao-gia-sua-chu-nha-tron-goi-2025",
-    image: "/services/cai-tao.jpg",
+    image: "/cong-trinh/tn-209.jpg",
     desc: "Cơi nới, nâng tầng, đổi công năng và làm mới nhà hiện hữu.",
   },
   {
     title: "Thi công nhà phố, biệt thự",
     slug: "nha-pho-biet-thu",
     href: "/mau-nha",
-    image: "/studio/01.jpg",
+    image: "/cong-trinh/tn-73.jpg",
     desc: "Thi công theo hồ sơ, bám tiến độ và hiện trạng thực tế.",
   },
   {
     title: "Thi công và hoàn thiện dân dụng",
     slug: "hoan-thien-dan-dung",
     href: "/thiet-ke-noi-that-nha-o",
-    image: "/cai-tao.jpg",
+    image: "/cong-trinh/tn-39.jpg",
     desc: "Tô, ốp lát, sơn, trần, cửa và hệ thống điện nước.",
   },
 ];
 
 const SERVICE_PHOTOS = {
-  "xay-nha-tron-goi": "/hero/cong-trinh-01.jpg",
-  "sua-chua-nha": "/news/news-cai-tao.jpg",
-  "cai-tao-nang-cap": "/services/cai-tao.jpg",
-  "nha-pho-biet-thu": "/studio/01.jpg",
-  "hoan-thien-dan-dung": "/cai-tao.jpg",
+  "xay-nha-tron-goi": "/cong-trinh/tn-137.jpg",
+  "sua-chua-nha": "/cong-trinh/tn-175.jpg",
+  "cai-tao-nang-cap": "/cong-trinh/tn-209.jpg",
+  "nha-pho-biet-thu": "/cong-trinh/tn-73.jpg",
+  "hoan-thien-dan-dung": "/cong-trinh/tn-39.jpg",
 };
+
+function keepManagedPhoto(src = "") {
+  const url = String(src || "");
+  if (!url) return false;
+  if (/^\/(cong-trinh|hero|news|services|interior|media|home|videos)\//.test(url)) return true;
+  return /supabase\.co|r2\.dev|cloudflarestorage/i.test(url);
+}
+
+function isStockPhoto(src = "") {
+  return /\/news\/news-|\/services\/|\/hero\/cong-trinh-01|\/cai-tao\.jpg|\/studio\/|\/villas\//.test(String(src || ""));
+}
 
 export function withServicePhotos(list = coreServices) {
   return list.map((item) => {
     const src = String(item.image || "");
-    if (/supabase\.co|r2\.dev|\/media\//i.test(src)) return item;
+    if (keepManagedPhoto(src) && !isStockPhoto(src)) return item;
     const slug = String(item.slug || "");
     if (SERVICE_PHOTOS[slug]) return { ...item, image: SERVICE_PHOTOS[slug] };
     const title = String(item.title || "");
@@ -133,7 +149,7 @@ export const pricePacks = [
       "Giám sát quá trình thi công",
     ],
     href: "/don-gia-xay-dung-nha-tron-goi-tai-tp-hcm-nam-2022",
-    image: "/hero/cong-trinh-01.jpg",
+    image: "/cong-trinh/tn-132.jpg",
   },
   {
     tag: "Hoàn thiện",
@@ -149,7 +165,7 @@ export const pricePacks = [
       "Bảo hành công trình",
     ],
     href: "/thiet-ke-noi-that-nha-o",
-    image: "/cai-tao.jpg",
+    image: "/cong-trinh/tn-39.jpg",
   },
   {
     tag: "Trọn gói",
@@ -167,20 +183,20 @@ export const pricePacks = [
       "Bảo hành dài hạn",
     ],
     href: "/xay-dung-nha-tron-goi-tai-ho-chi-minh",
-    image: "/studio/01.jpg",
+    image: "/cong-trinh/tn-73.jpg",
   },
 ];
 
 const PRICE_PHOTOS = {
-  "Phần thô": "/hero/cong-trinh-01.jpg",
-  "Hoàn thiện": "/cai-tao.jpg",
-  "Trọn gói": "/studio/01.jpg",
+  "Phần thô": "/cong-trinh/tn-132.jpg",
+  "Hoàn thiện": "/cong-trinh/tn-39.jpg",
+  "Trọn gói": "/cong-trinh/tn-73.jpg",
 };
 
 export function withPricePhotos(list = pricePacks) {
   return list.map((item) => {
     const src = String(item.image || "");
-    if (/supabase\.co|r2\.dev|\/media\//i.test(src)) return item;
+    if (keepManagedPhoto(src) && !isStockPhoto(src)) return item;
     const tag = String(item.tag || "");
     if (PRICE_PHOTOS[tag]) return { ...item, image: PRICE_PHOTOS[tag] };
     return item;

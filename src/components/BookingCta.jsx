@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { addBooking, useCms } from "../lib/cms.js";
 
-const needs = ["Thiết kế", "Xây dựng", "Cải tạo", "Báo giá", "Khác"];
-const slots = ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"];
-
 function Icon({ d }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -24,7 +21,9 @@ function BrText({ text }) {
 }
 
 export function BookingForm({ titleId }) {
-  const { site } = useCms();
+  const { site, consult } = useCms();
+  const needs = consult?.needs || [];
+  const slots = consult?.slots || [];
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const headingId = titleId || "booking-form-title";
@@ -135,7 +134,7 @@ export default function BookingCta() {
   return (
     <section className="booking-cta" id="dat-lich">
       <div className="booking-visual">
-        <img src={home.bookingImage || "/villas/neo-05.jpg"} alt="Đặt lịch khảo sát nhà với Xây Dựng Trung Nguyễn" />
+        <img src={home.bookingImage || "/cong-trinh/tn-144.jpg"} alt="Đặt lịch khảo sát nhà với Xây Dựng Trung Nguyễn" />
         <div className="booking-copy">
           <p className="kicker lined">{home.bookingKicker}</p>
           <h2>

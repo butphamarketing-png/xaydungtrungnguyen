@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SmartImg from "./SmartImg.jsx";
-import { SITE_PHOTOS } from "../lib/sitePhotos.js";
+import { useCms } from "../lib/cms.js";
 
 const FILTERS = [
   { id: "all", label: "Tất cả" },
   { id: "caitao", label: "Cải tạo – sửa chữa" },
   { id: "dansu", label: "Công trình dân dụng" },
 ];
-
-const WORKS = SITE_PHOTOS.map((item) => ({ ...item, place: "TP.HCM" }));
 
 function perViewFor(width) {
   if (width <= 720) return 2;
@@ -18,10 +16,12 @@ function perViewFor(width) {
 }
 
 export default function ProjectShowcase() {
+  const { home, showcase } = useCms();
+  const works = showcase || [];
   const [filter, setFilter] = useState("all");
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(4);
-  const items = filter === "all" ? WORKS : WORKS.filter((item) => item.cat === filter);
+  const items = filter === "all" ? works : works.filter((item) => item.cat === filter);
   const maxIndex = Math.max(0, items.length - perView);
   const starts = [];
   for (let cursor = 0; cursor < items.length; cursor += perView) starts.push(Math.min(cursor, maxIndex));
@@ -41,9 +41,9 @@ export default function ProjectShowcase() {
   return (
     <section className="pad works-board" id="cong-trinh">
       <div className="works-head">
-        <p className="works-kicker">Công trình tiêu biểu</p>
-        <h2>Các công trình đã thi công</h2>
-        <p className="works-lead">Những dự án thực tế khẳng định năng lực và uy tín của Trung Nguyễn</p>
+        <p className="works-kicker">{home.projectsKicker}</p>
+        <h2>{home.projectsTitle}</h2>
+        <p className="works-lead">{home.projectsLead}</p>
       </div>
 
       <div className="works-filters" role="tablist" aria-label="Nhóm công trình">

@@ -1,38 +1,141 @@
 import { useEffect, useRef, useState } from "react";
-import { SITE_FAQS, answerQuestion } from "../lib/faq.js";
+import { answerQuestion } from "../lib/faq.js";
 import { useCms } from "../lib/cms.js";
 
-const QUICK = SITE_FAQS.slice(0, 4);
+const SESSION = "tn-chat-session";
 
-function botReply(text) {
-  const hit = answerQuestion(text);
-  if (hit) return hit.a;
-  return "Mình chưa khớp được câu hỏi này với thông tin trên website. Bạn gọi 0767 135 189 – 0977 359 439 hoặc nhắn Zalo để được tư vấn trực tiếp.";
+function readSession() {
+  try {
+    const raw = localStorage.getItem(SESSION);
+    const data = raw ? JSON.parse(raw) : null;
+    if (data?.id && data?.token) return data;
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+function writeSession(session) {
+  localStorage.setItem(SESSION, JSON.stringify(session));
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export default function ChatWidget() {
-  const { site } = useCms();
+  const { site, faqs, chat } = useCms();
+  const items = faqs || [];
+  const quick = items.slice(0, 4);
   const tel = String(site.phone || "0767135189").replace(/\D/g, "");
   const zalo = site.zalo || `https://zalo.me/${tel}`;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const [messages, setMessages] = useState([
-    {
-      from: "bot",
-      text: "Xin chào, mình là trợ lý Xây Dựng Trung Nguyễn. Bạn hỏi về giá xây nhà, khảo sát hoặc khu vực thi công nhé.",
-    },
-  ]);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [messages, setMessages] = useState([{ from: "bot", text: chat.greeting }]);
+  const sessionRef = useRef(readSession());
+  const seenRef = useRef(new Set());
   const endRef = useRef(null);
+
+  useEffect(() => {
+    setMessages((rows) => {
+      if (rows.length === 1 && rows[0].from === "bot" && !rows[0].id) {
+        return [{ from: "bot", text: chat.greeting }];
+      }
+      return rows;
+    });
+  }, [chat.greeting]);
 
   useEffect(() => {
     if (open) endRef.current?.scrollIntoView({ block: "end" });
   }, [messages, open]);
 
-  const send = (text) => {
+  useEffect(() => {
+    const session = sessionRef.current;
+    if (!session) return;
+    fetch(`/api/chat?id=${encodeURIComponent(session.id)}&token=${encodeURIComponent(session.token)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data?.ok || !data.thread) return;
+        if (data.thread.name) setName(data.thread.name);
+        if (data.thread.phone) setPhone(data.thread.phone);
+        setMessages([{ from: "bot", text: chat.greeting }, ...data.thread.messages]);
+        seenRef.current = new Set(data.thread.messages.map((item) => item.id));
+      })
+      .catch(() => {});
+  }, [chat.greeting]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const timer = window.setInterval(() => {
+      const session = sessionRef.current;
+      if (!session) return;
+      fetch(`/api/chat?id=${encodeURIComponent(session.id)}&token=${encodeURIComponent(session.token)}`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data?.ok || !data.thread) return;
+          const incoming = (data.thread.messages || []).filter(
+            (item) => item.from === "staff" && item.id && !seenRef.current.has(item.id),
+          );
+          if (!incoming.length) return;
+          incoming.forEach((item) => seenRef.current.add(item.id));
+          setMessages((rows) => [...rows, ...incoming]);
+        })
+        .catch(() => {});
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, [open]);
+
+  function localReplies(text, first) {
+    const hit = answerQuestion(text, items);
+    const ack = first
+      ? "Cảm ơn bạn đã nhắn tin cho Xây Dựng Trung Nguyễn. Mình đã ghi nhận nội dung."
+      : "Đã nhận thêm tin nhắn của bạn.";
+    const answer = hit?.a || chat.fallback;
+    const follow =
+      "Nhân viên sẽ phản hồi ngay trên khung chat này. Nếu cần gấp, gọi 0767 135 189 – 0977 359 439 hoặc nhắn Zalo.";
+    return first ? [ack, answer, follow] : [ack, answer];
+  }
+
+  async function pushReplies(replies) {
+    for (const reply of replies) {
+      await sleep(450);
+      if (reply.id) seenRef.current.add(reply.id);
+      setMessages((rows) => [...rows, typeof reply === "string" ? { from: "bot", text: reply } : reply]);
+    }
+  }
+
+  const send = async (text) => {
     const next = String(text || "").trim();
-    if (!next) return;
-    setMessages((rows) => [...rows, { from: "user", text: next }, { from: "bot", text: botReply(next) }]);
+    if (!next || busy) return;
+    const first = !sessionRef.current;
+    setBusy(true);
     setDraft("");
+    setMessages((rows) => [...rows, { from: "user", text: next }]);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: next,
+          name,
+          phone,
+          id: sessionRef.current?.id,
+          token: sessionRef.current?.token,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Không gửi được tin nhắn");
+      sessionRef.current = { id: data.id, token: data.token };
+      writeSession(sessionRef.current);
+      await pushReplies(data.replies || []);
+    } catch {
+      await pushReplies(localReplies(next, first));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -41,8 +144,8 @@ export default function ChatWidget() {
         <section className="chat-panel" aria-label="Khung chat hỏi đáp">
           <header className="chat-head">
             <div>
-              <strong>Hỏi Trung Nguyễn</strong>
-              <span>Trả lời theo thông tin website</span>
+              <strong>{chat.title}</strong>
+              <span>{chat.subtitle}</span>
             </div>
             <button type="button" aria-label="Đóng khung chat" onClick={() => setOpen(false)}>
               ×
@@ -50,18 +153,23 @@ export default function ChatWidget() {
           </header>
           <div className="chat-body">
             {messages.map((item, index) => (
-              <p key={`${item.from}-${index}`} className={`chat-bubble is-${item.from}`}>
+              <p key={item.id || `${item.from}-${index}`} className={`chat-bubble is-${item.from === "staff" ? "staff" : item.from}`}>
+                {item.from === "staff" ? <small>Nhân viên</small> : null}
                 {item.text}
               </p>
             ))}
             <div className="chat-quick">
-              {QUICK.map((item) => (
-                <button key={item.q} type="button" onClick={() => send(item.q)}>
+              {quick.map((item) => (
+                <button key={item.q} type="button" onClick={() => send(item.q)} disabled={busy}>
                   {item.q}
                 </button>
               ))}
             </div>
             <div ref={endRef} />
+          </div>
+          <div className="chat-meta">
+            <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Họ tên" aria-label="Họ tên" />
+            <input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Số điện thoại" aria-label="Số điện thoại" />
           </div>
           <form
             className="chat-form"
@@ -75,8 +183,11 @@ export default function ChatWidget() {
               onChange={(event) => setDraft(event.target.value)}
               placeholder="Nhập câu hỏi..."
               aria-label="Nhập câu hỏi"
+              disabled={busy}
             />
-            <button type="submit">Gửi</button>
+            <button type="submit" disabled={busy}>
+              {busy ? "..." : "Gửi"}
+            </button>
           </form>
           <div className="chat-foot">
             <a href={`tel:${tel}`}>Gọi {site.phone || "0767 135 189"}</a>

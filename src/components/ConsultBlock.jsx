@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { addBooking, useCms } from "../lib/cms.js";
 
-const needs = ["Thiết kế", "Xây dựng", "Cải tạo", "Báo giá", "Khác"];
-const slots = ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"];
-
 function Icon({ d }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -13,24 +10,24 @@ function Icon({ d }) {
 }
 
 export default function ConsultBlock() {
-  const { site } = useCms();
+  const { site, consult } = useCms();
+  const needs = consult.needs || [];
+  const slots = consult.slots || [];
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
 
   return (
     <section className="pad consult-block" id="tu-van">
       <div className="consult-visual">
-        <img src="/home/y-tuong-hoan-thien.jpg" alt="Nhà phố từ bản vẽ đến công trình hoàn thiện" loading="lazy" />
+        <img src={consult.image} alt={consult.imageAlt || consult.title} loading="lazy" />
       </div>
       <div className="consult-main">
         <div className="consult-head">
-          <p className="consult-kicker">Giải pháp trọn gói</p>
+          <p className="consult-kicker">{consult.kicker}</p>
           <h2>
-            Từ ý tưởng đến ngôi nhà <span>hoàn thiện</span>
+            {consult.title} {consult.titleAccent ? <span>{consult.titleAccent}</span> : null}
           </h2>
-          <p>
-            Đồng hành cùng bạn trên hành trình kiến tạo không gian sống đúng nhu cầu, đúng ngân sách và bền vững theo thời gian.
-          </p>
+          <p>{consult.lead}</p>
         </div>
         <form
           className="consult-form"
@@ -63,8 +60,8 @@ export default function ConsultBlock() {
               <path d="M4 36c12-6 26-6 40-2" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
             </svg>
             <div>
-              <h3>Để lại thông tin tư vấn</h3>
-              <p>Nhận giải pháp phù hợp và báo giá chi tiết cho công trình của bạn.</p>
+              <h3>{consult.formTitle}</h3>
+              <p>{consult.formLead}</p>
             </div>
           </div>
           <label>

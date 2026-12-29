@@ -17,6 +17,8 @@ import {
   StudioEditor,
   VisitsEditor,
 } from "./pages.jsx";
+import { BlocksEditor, FaqEditor, NavEditor, ShowcaseEditor } from "./site-editors.jsx";
+import ChatInbox from "./ChatInbox.jsx";
 import "./adminbp.css";
 
 function Guard() {
@@ -31,7 +33,7 @@ function Guard() {
 
 export default function AdminApp() {
   useEffect(() => {
-    document.title = "Quản trị | Xây Dựng Trung Nguyễn";
+    document.title = "CMS Website | Xây Dựng Trung Nguyễn";
     let robots = document.head.querySelector('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -49,6 +51,10 @@ export default function AdminApp() {
           <Route index element={<Dashboard />} />
           <Route path="cai-dat" element={<SettingsEditor />} />
           <Route path="trang-chu" element={<HomeEditor />} />
+          <Route path="menu" element={<NavEditor />} />
+          <Route path="khoi" element={<BlocksEditor />} />
+          <Route path="hoi-dap" element={<FaqEditor />} />
+          <Route path="cong-trinh" element={<ShowcaseEditor />} />
           <Route path="mau-nha" element={<PostsEditor kind="projects" title="Mẫu nhà / công trình" hint="Toàn bộ dự án trên website." />} />
           <Route path="san-pham" element={<PostsEditor kind="products" title="Sản phẩm" hint="Nội thất và combo từ xưởng." />} />
           <Route path="dich-vu" element={<PostsEditor kind="services" title="Dịch vụ" hint="Bài viết danh mục dịch vụ." />} />
@@ -58,6 +64,7 @@ export default function AdminApp() {
           <Route path="thu-vien" element={<StudioEditor />} />
           <Route path="danh-gia" element={<ReviewsEditor />} />
           <Route path="dat-lich" element={<BookingsEditor />} />
+          <Route path="chat" element={<ChatInbox />} />
           <Route path="truy-cap" element={<VisitsEditor />} />
           <Route path="kho-anh" element={<MediaEditor />} />
           <Route path="tai-khoan" element={<AccountEditor />} />

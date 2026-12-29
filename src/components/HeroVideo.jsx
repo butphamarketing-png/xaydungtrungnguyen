@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useCms } from "../lib/cms.js";
 
 const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
 
 export default function HeroVideo() {
+  const { home } = useCms();
+  const src = home.video || "/hero/gioi-thieu.mp4";
   const videoRef = useRef(null);
   const bgRef = useRef(null);
   const [muted, setMuted] = useState(false);
@@ -64,7 +67,7 @@ export default function HeroVideo() {
       window.removeEventListener("page-loader-done", start);
       UNLOCK_EVENTS.forEach((evt) => window.removeEventListener(evt, unlock));
     };
-  }, []);
+  }, [src]);
 
   const toggleSound = () => {
     const video = videoRef.current;
@@ -76,11 +79,12 @@ export default function HeroVideo() {
 
   return (
     <section className="hero hero--video" aria-label="Video giới thiệu Xây Dựng Trung Nguyễn">
-      <h1 className="sr-only">Xây nhà trọn gói, sửa chữa và cải tạo</h1>
+      <h1 className="sr-only">{[home.title1, home.title2].filter(Boolean).join(", ") || "Xây nhà trọn gói, sửa chữa và cải tạo"}</h1>
       <video
+        key={`bg-${src}`}
         ref={bgRef}
         className="hero-video-bg"
-        src="/hero/gioi-thieu.mp4"
+        src={src}
         muted
         loop
         playsInline
@@ -89,9 +93,11 @@ export default function HeroVideo() {
         tabIndex={-1}
       />
       <video
+        key={`main-${src}`}
         ref={videoRef}
         className="hero-video"
-        src="/hero/gioi-thieu.mp4"
+        src={src}
+        poster={home.poster || undefined}
         autoPlay
         muted
         loop

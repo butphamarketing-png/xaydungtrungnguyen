@@ -1,9 +1,9 @@
 import { REAL_PHOTOS } from "./realPhotos.js";
 
 const HOME_NEWS = [
-  { slug: "xay-nha-tron-goi-tphcm", image: "/cong-trinh/tn-09.jpg" },
-  { slug: "thiet-ke-nha-tan-co-dien", image: "/cong-trinh/tn-05.jpg" },
-  { slug: "thiet-ke-noi-that-nha-pho", image: "/cong-trinh/tn-02.jpg" },
+  { slug: "xay-nha-tron-goi-tphcm", image: "/cong-trinh/tn-144.jpg" },
+  { slug: "thiet-ke-nha-tan-co-dien", image: "/cong-trinh/tn-73.jpg" },
+  { slug: "thiet-ke-noi-that-nha-pho", image: "/cong-trinh/tn-41.jpg" },
 ];
 
 function hashPick(pool, key) {
@@ -17,8 +17,18 @@ export function newsCover(item = {}) {
   return hashPick(REAL_PHOTOS, item.slug || item.title || "");
 }
 
+function keepNewsPhoto(src = "") {
+  const url = String(src || "");
+  if (!url) return false;
+  if (url.startsWith("/cong-trinh/") || url.startsWith("/news/") || url.startsWith("/media/") || url.startsWith("/hero/")) return true;
+  return /supabase\.co|r2\.dev|cloudflarestorage/i.test(url);
+}
+
 export function withNewsCovers(list = []) {
-  return list.map((item, index) => ({ ...item, image: REAL_PHOTOS[index % REAL_PHOTOS.length] }));
+  return list.map((item, index) => ({
+    ...item,
+    image: keepNewsPhoto(item.image) ? item.image : REAL_PHOTOS[index % REAL_PHOTOS.length],
+  }));
 }
 
 export function homeNewsCards(list = []) {
