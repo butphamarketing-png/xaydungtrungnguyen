@@ -39,7 +39,7 @@ export const lists = {
     title: "Tin tức",
     kicker: "Tin tức",
     items: news,
-    intro: "100 bài theo từ khóa xây nhà, thiết kế, cải tạo cùng các tin gốc của Xây Dựng Trung Nguyễn.",
+    intro: "128 bài theo từ khóa xây nhà, sửa chữa Dĩ An, thiết kế, cải tạo cùng các tin gốc của Xây Dựng Trung Nguyễn.",
   },
 };
 

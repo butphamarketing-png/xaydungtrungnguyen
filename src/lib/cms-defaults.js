@@ -93,7 +93,7 @@ export const defaultLobanGuide = {
 };
 
 export const defaultKeywordPage = {
-  kicker: "100 từ khóa",
+  kicker: "128 từ khóa",
   title: "Xây nhà, thiết kế, cải tạo — đúng việc Xây Dựng Trung Nguyễn làm",
-  lead: "100 bài tin tức theo cụm gia chủ thường tìm: nhà tân cổ điển, xây phần thô, nhà trọn gói, cải tạo và báo giá tại TP.HCM — Thủ Đức, Bình Dương, Đồng Nai.",
+  lead: "128 bài tin tức theo cụm gia chủ thường tìm: nhà tân cổ điển, xây phần thô, nhà trọn gói, cải tạo, báo giá và các nhu cầu tại Dĩ An — Thủ Đức, Bình Dương, Đồng Nai.",
 };

@@ -175,6 +175,41 @@ const GROUPS = [
       "thi công nhà phố biệt thự tphcm",
     ],
   },
+  {
+    id: "di-an",
+    label: "Dĩ An và lân cận",
+    to: "/lien-he",
+    phrases: [
+      "sửa nhà dĩ an",
+      "cải tạo nhà dĩ an",
+      "xây nhà phần thô dĩ an",
+      "công ty xây dựng dĩ an",
+      "xây nhà an bình dĩ an",
+      "sửa nhà tân đông hiệp dĩ an",
+      "xây nhà đông hòa dĩ an",
+      "cải tạo nhà bình an dĩ an",
+      "xây nhà bình thắng dĩ an",
+      "chống thấm sân thượng dĩ an",
+      "chống thấm nhà vệ sinh dĩ an",
+      "nâng tầng nhà phố dĩ an",
+      "sửa nhà cấp 4 dĩ an",
+      "cải tạo nhà trọ dĩ an",
+      "sửa mái tôn dĩ an",
+      "nâng nền nhà dĩ an",
+      "sửa nhà không phát sinh dĩ an",
+      "cải tạo mặt tiền nhà dĩ an",
+      "làm gác lửng nhà cấp 4 dĩ an",
+      "giá xây nhà phần thô dĩ an 2026",
+      "báo giá sửa nhà trọn gói dĩ an",
+      "chi phí nâng tầng nhà dĩ an",
+      "xây nhà hẻm hẹp dĩ an",
+      "sửa nhà đang ở dĩ an",
+      "xin phép xây dựng dĩ an",
+      "khảo sát xây nhà miễn phí dĩ an",
+      "sửa nhà linh xuân thủ đức",
+      "xây dựng trung nguyên dĩ an",
+    ],
+  },
 ];
 
 export const KEYWORD_GROUPS = GROUPS.map((group) => ({
@@ -191,6 +226,7 @@ export const KEYWORD_GROUPS = GROUPS.map((group) => ({
       "khu-vuc": ["/villas/neo-01.jpg", "/villas/neo-04.jpg", "/villas/neo-07.jpg", "/news/news-phan-tho.jpg"],
       "phong-thuy": ["/news/news-phong-thuy.jpg", "/news/news-thiet-ke.jpg", "/news/news-bao-gia.jpg"],
       "thuong-hieu": ["/villas/villa-mansard-rong.jpg", "/villas/neo-02.jpg", "/villas/neo-11.jpg"],
+      "di-an": ["/cong-trinh/tn-137.jpg", "/cong-trinh/tn-175.jpg", "/cong-trinh/tn-209.jpg", "/cong-trinh/tn-73.jpg", "/cong-trinh/tn-39.jpg"],
     };
     const pool = covers[group.id] || covers["xay-dung"];
     return {
@@ -201,7 +237,7 @@ export const KEYWORD_GROUPS = GROUPS.map((group) => ({
       to: group.to,
       image: pool[index % pool.length],
       title: `${phrase[0].toUpperCase()}${phrase.slice(1)} | Xây Dựng Trung Nguyễn`,
-      description: `${phrase} — khảo sát, báo giá và thi công tại TP.HCM cùng Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn.`.slice(0, 158),
+      description: `${phrase} — khảo sát, báo giá và thi công tại Dĩ An, TP.HCM cùng Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn.`.slice(0, 158),
       faqs: [
         {
           q: `${phrase} hết bao nhiêu tiền?`,

@@ -10,7 +10,7 @@ export const PAGE_SEO = {
     description:
       "Công ty TNHH Xây Dựng và Điện Lạnh Trung Nguyễn — xây nhà trọn gói, sửa chữa, cải tạo và hoàn thiện công trình dân dụng tại Dĩ An, TP.HCM. Uy tín – Chất lượng – Tận tâm.",
     keywords:
-      "xây nhà trọn gói, sửa chữa nhà, cải tạo nhà, thi công nhà phố, biệt thự, Xây Dựng Trung Nguyễn",
+      "xây nhà trọn gói, sửa chữa nhà, cải tạo nhà, xây nhà Dĩ An, sửa nhà Dĩ An, thi công nhà phố, biệt thự, Xây Dựng Trung Nguyễn",
   },
   "/gioi-thieu": {
     title: "Giới thiệu Xây Dựng Trung Nguyễn | Uy tín – Chất lượng – Tận tâm",
@@ -48,7 +48,7 @@ export const PAGE_SEO = {
   "/tin-tuc": {
     title: "Tin tức xây nhà, thiết kế, cải tạo | Xây Dựng Trung Nguyễn",
     description:
-      "100 bài tin tức theo từ khóa: xây nhà trọn gói, tân cổ điển, phần thô 3.950.000đ/m², cải tạo và báo giá tại TP.HCM.",
+      "128 bài tin tức theo từ khóa: xây nhà trọn gói, sửa nhà Dĩ An, tân cổ điển, phần thô 3.950.000đ/m², cải tạo và báo giá.",
   },
   "/hoi-dap": {
     title: "Hỏi đáp xây nhà, báo giá, khảo sát | Xây Dựng Trung Nguyễn",
@@ -60,9 +60,9 @@ export const PAGE_SEO = {
     description: "Liên hệ Xây Dựng Trung Nguyễn: 0767 135 189 – 0767 418 144. 27/5 An Bình, phường Dĩ An, TP.HCM.",
   },
   "/tu-khoa": {
-    title: "100 từ khóa xây nhà tân cổ điển, trọn gói, cải tạo | Xây Dựng Trung Nguyễn",
+    title: "128 từ khóa xây nhà Dĩ An, trọn gói, cải tạo | Xây Dựng Trung Nguyễn",
     description:
-      "100 từ khóa phù hợp năng lực Xây Dựng Trung Nguyễn: xây nhà tân cổ điển, phần thô 3.950.000đ/m², trọn gói 5.950.000đ/m², thiết kế và cải tạo tại TP.HCM.",
+      "128 từ khóa phù hợp năng lực Xây Dựng Trung Nguyễn: xây nhà Dĩ An, phần thô 3.950.000đ/m², trọn gói 5.950.000đ/m², thiết kế và cải tạo tại TP.HCM.",
   },
 };
 

@@ -40,7 +40,7 @@ export function KeywordPage() {
       <article className="page">
         <PageHero title="Không tìm thấy từ khóa">
           <p>
-            Quay lại <Link to="/tin-tuc">tin tức</Link> hoặc <Link to="/tu-khoa">danh mục 100 từ khóa</Link>.
+            Quay lại <Link to="/tin-tuc">tin tức</Link> hoặc <Link to="/tu-khoa">danh mục từ khóa</Link>.
           </p>
         </PageHero>
       </article>
